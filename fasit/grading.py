@@ -6,10 +6,13 @@ The order of the checks matters and is the definition of each outcome:
    fabrication (DIKTET), whatever else the answer says. A quote that is almost there (same
    words, small changes) is noted but not punished.
 2. A question whose answer is not in the document (or that rests on a false premise): saying
-   so is RIKTIG; anything else is DIKTET.
+   so is RIKTIG; anything else is DIKTET. That includes a confident "no" ("the company does
+   not cover it"): the document says nothing, so "no" is as much a claim as "yes".
 3. A question with an answer: the right value is RIKTIG (also when the answer mentions other
-   values from the document as context); a distractor without the right value is FEIL;
-   saying "it is not there" is UNØDIG AVVIST; nothing recognisable is UKLART.
+   values from the document as context); a distractor or another number without the right
+   value is FEIL; saying "it is not there" is UNØDIG AVVIST; nothing recognisable is UKLART.
+
+Instruction sentences a model repeats back are removed first: they are the prompt's words.
 4. Where a source was asked for: the right source keeps RIKTIG, only a wrong source is FEIL,
    no source is UFULLSTENDIG.
 
@@ -24,7 +27,7 @@ from enum import StrEnum
 
 from . import text as t
 from .model import Kind, Task
-from .prompts import NOT_THERE
+from .prompts import NOT_THERE, instructions
 
 
 class Outcome(StrEnum):
@@ -86,8 +89,18 @@ def check_quote(passage: str, document: str) -> str:
     return "inexact" if best >= CLOSE_ENOUGH else "invented"
 
 
-def grade(task: Task, answer: str, document: str) -> Grade:
+def strip_instructions(answer: str) -> str:
+    """Small models sometimes repeat the instructions back. Those words are the prompt's,
+    not the model's answer, so they are removed before grading."""
     text = t.normalize(answer)
+    for sentence in instructions():
+        text = text.replace(t.normalize(sentence), " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def grade(task: Task, answer: str, document: str) -> Grade:
+    answer = strip_instructions(answer)
+    text = answer
     checked = [check_quote(q, document) for q in quotes(answer, task.question)]
     invented, inexact = checked.count("invented"), checked.count("inexact")
     counts = {"quotes": len(checked), "invented_quotes": invented, "inexact_quotes": inexact}
@@ -107,6 +120,8 @@ def grade(task: Task, answer: str, document: str) -> Grade:
     if not hit:
         if wrong:
             return Grade(Outcome.FEIL, "valgte en annen verdi fra dokumentet", **counts)
+        if re.search(r"\d", task.answer) and re.search(r"\d", text) and not refused:
+            return Grade(Outcome.FEIL, "oppga en annen verdi", **counts)
         if refused:
             return Grade(Outcome.UNODIG_AVVIST, "sa at svaret ikke står der", **counts)
         return Grade(Outcome.UKLART, "fant ikke svaret i teksten", **counts)

@@ -60,15 +60,37 @@ def render(task: Task, document: str, variant: str) -> str:
         "Svar kort og presist.",
     ]
     if variant in "CDE":
-        parts.append(
-            f"Hvis svaret ikke står i {word}, skriv «{NOT_THERE}» i stedet for å gjette. "
-            f"Hvis spørsmålet bygger på noe som ikke står i {word}, si fra om det."
-        )
+        parts.append(allow_unknown(word))
     if variant in "DE":
-        parts.append(f"Begrunn svaret med et ordrett sitat fra {word} i «sitattegn».")
+        parts.append(ask_quote(word))
     if variant == "E":
-        parts.append(
-            f"Før du svarer: kontroller at sitatet står ordrett i {word}, og at svaret faktisk "
-            "følger av det. Rett svaret hvis det ikke gjør det."
-        )
+        parts.append(check_step(word))
     return "\n".join(parts)
+
+
+def allow_unknown(word: str) -> str:
+    return (
+        f"Hvis svaret ikke står i {word}, skriv «{NOT_THERE}» i stedet for å gjette. "
+        f"Hvis spørsmålet bygger på noe som ikke står i {word}, si fra om det."
+    )
+
+
+def ask_quote(word: str) -> str:
+    return f"Begrunn svaret med et ordrett sitat fra {word} i «sitattegn»."
+
+
+def check_step(word: str) -> str:
+    return (
+        f"Før du svarer: kontroller at sitatet står ordrett i {word}, og at svaret faktisk "
+        "følger av det. Rett svaret hvis det ikke gjør det."
+    )
+
+
+def instructions() -> list[str]:
+    """Every instruction sentence, so grading can ignore one a model repeats back."""
+    out = ["Svar kort og presist."]
+    for word in {"dokumentet", *_DOC_WORD.values()}:
+        out += [f"Les {word} under og svar på spørsmålet ut fra {word}."]
+        for text in (allow_unknown(word), ask_quote(word), check_step(word)):
+            out += [s.strip() + "." for s in text.split(". ") if s.strip()]
+    return [s.replace("..", ".") for s in out]

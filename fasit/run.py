@@ -12,6 +12,7 @@ that stops can be started again: answers already there are skipped.
 Settings that change the answers are fixed here and stored with every answer:
 - qwen3 runs without its thinking mode, so every size is asked the same way and the run
   takes hours, not days. gpt-oss cannot turn reasoning off; it runs at its lowest level.
+- Answers are capped at MAX_TOKENS; a capped answer is marked `cut_off`.
 - The seed is the round number, and each model's own default temperature is kept, so a
   round can be repeated exactly and different rounds show how much answers vary.
 """
@@ -26,12 +27,15 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from .build import DATA, load
+from .build import load
 from .prompts import KEYS, render
 
 OLLAMA = "http://localhost:11434"
 RESULTS = Path(__file__).resolve().parent.parent / "resultater" / "svar"
 NUM_CTX = 8192
+# A cap on answer length. Small models sometimes repeat themselves forever, and without a cap
+# the request never ends. No answer before the cap was set was longer than 1331 tokens.
+MAX_TOKENS = 2048
 TIMEOUT = 600
 
 
@@ -64,9 +68,16 @@ def answers_path(name: str) -> Path:
 
 
 def test_set_version() -> str:
-    """A short hash of the test set and prompts, stored with each answer."""
-    h = hashlib.sha256((DATA / "oppgaver.jsonl").read_bytes())
-    h.update((Path(__file__).parent / "prompts.py").read_bytes())
+    """A short hash of every prompt a model is given, stored with each answer.
+
+    It changes only when what the model sees changes (a document, a question, an
+    instruction), not when the answer key or the code around it is edited.
+    """
+    test_set = load()
+    h = hashlib.sha256()
+    for task in test_set.tasks:
+        for variant in KEYS:
+            h.update(render(task, test_set.document(task), variant).encode())
     return h.hexdigest()[:12]
 
 
@@ -77,7 +88,7 @@ def ask(m: Model, prompt: str, seed: int) -> dict:
         "stream": False,
         "think": m.think,
         "keep_alive": "10m",
-        "options": {"seed": seed, "num_ctx": NUM_CTX},
+        "options": {"seed": seed, "num_ctx": NUM_CTX, "num_predict": MAX_TOKENS},
     }
     request = urllib.request.Request(
         f"{OLLAMA}/api/chat", json.dumps(body).encode(), {"Content-Type": "application/json"}
@@ -114,7 +125,8 @@ def run(m: Model, rounds: int, limit: int | None = None) -> int:
         for i, (rnd, task, variant) in enumerate(todo, start=1):
             prompt = render(task, test_set.document(task), variant)
             record = {"model": m.name, "task_id": task.id, "variant": variant, "round": rnd,
-                      "seed": rnd, "think": m.think, "num_ctx": NUM_CTX, "test_set": version}  # fmt: skip
+                      "seed": rnd, "think": m.think, "num_ctx": NUM_CTX, "max_tokens": MAX_TOKENS,
+                      "test_set": version}  # fmt: skip
             t0 = time.time()
             for attempt in (1, 2):
                 try:
@@ -125,6 +137,7 @@ def run(m: Model, rounds: int, limit: int | None = None) -> int:
                         "thinking_chars": len(message.get("thinking") or ""),
                         "prompt_tokens": reply.get("prompt_eval_count"),
                         "answer_tokens": reply.get("eval_count"),
+                        "cut_off": reply.get("done_reason") == "length",
                         "error": None,
                     }
                     break

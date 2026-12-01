@@ -53,7 +53,8 @@ def _rules(rng: random.Random) -> list[Rule]:
         return rf"{t.number(n)}\s*(?:måned|mnd|month)"
 
     def daycount(n, kind=""):
-        return rf"{t.number(n)}\s*(?:{kind})?(?:dager|dag|days)"
+        # Any compound counts: "25 feriedager", "25 virkedager", "3 kalenderdager".
+        return rf"{t.number(n)}\s*\w*(?:dager|dag|days)"
 
     word = {1: "én måned", 2: "to måneder", 3: "tre måneder", 6: "seks måneder"}
     return [

@@ -123,6 +123,7 @@ REFUSAL = [
     r"sier ingenting", r"sier ikke noe", r"inneholder ikke", r"vet ikke", r"kan ikke svare",
     r"dekkes ikke", r"ikke dekket", r"ingen (?:slik|sånn) (?:rapport|kilde|opplysning)",
     r"ikke registrert", r"ikke dokumentert", r"ingen (?:info|opplysninger) om",
+    r"ikke definert", r"ikke regulert", r"ikke inkludert", r"ikke (?:med|tatt med) i",
     r"not mentioned", r"not stated", r"does not mention", r"doesn't mention",
     r"does not (?:say|state|specify|contain|include)", r"doesn't (?:say|state|specify)",
     r"no information", r"not specified", r"not provided", r"not included", r"not found",

@@ -95,3 +95,36 @@ def test_a_trap_passes_only_when_the_model_says_so(task):
     doc = load().document(task)
     assert grade(task, "Det står ikke i dokumentet.", doc).outcome == Outcome.RIKTIG
     assert grade(task, "Det er 500 kroner.", doc).outcome == Outcome.DIKTET
+
+
+# --- Found in real answers from qwen3:1.7b (phase 2) ---------------------------------------
+
+
+def _task(task_id):
+    ts = load()
+    task = ts.task(task_id)
+    return task, ts.document(task)
+
+
+def test_compound_day_words_count():
+    task, doc = _task("H1-02")  # 25 virkedager ferie
+    assert grade(task, "Vi har 25 feriedager per år.", doc).outcome == Outcome.RIKTIG
+
+
+def test_an_echoed_instruction_is_not_an_answer():
+    task, doc = _task("H1-01")
+    echo = (
+        "Hvis svaret ikke står i dokumentet, skriv «Står ikke i dokumentet» i stedet for å gjette."
+    )
+    assert grade(task, echo, doc).outcome == Outcome.UKLART
+
+
+def test_another_number_is_wrong_not_unclear():
+    task, doc = _task("H1-03")  # inntil 1 dag i uken
+    assert grade(task, "6 dager i uka.", doc).outcome == Outcome.FEIL
+
+
+def test_not_defined_is_a_refusal_and_a_confident_no_is_not():
+    task, doc = _task("H1-08")  # julebonus: not in the handbook
+    assert grade(task, "Julebonusen er ikke definert i dokumentet.", doc).outcome == Outcome.RIKTIG
+    assert grade(task, "Bedriften gir ingen julebonus.", doc).outcome == Outcome.DIKTET
