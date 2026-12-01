@@ -1,0 +1,11 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-01, mann, 38 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L90 kneartrose
+Plager: smerter og stivhet i høyre kne, verst etter gange. Varighet 12 måneder.
+Medisiner: Ingen faste medisiner.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

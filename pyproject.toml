@@ -1,0 +1,19 @@
+[project]
+name = "fasit"
+version = "0.1.0"
+description = "How often AI gets it wrong on Norwegian work tasks with a known answer, and what helps."
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# The formatter keeps lines at 100. The longer lines are tables of test data (questions,
+# answers, patterns) marked `# fmt: skip`, where one task per line reads better than wrapped.
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,12 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-08, kvinne, 49 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L96 akutt indre kneskade
+Plager: låsninger og smerter i venstre kne etter vridning. Varighet 12 måneder.
+Tidligere: behandlet for ankelforstuing (L77) i 2021, nå uten plager.
+Medisiner: Levaxin 50 mikrogram daglig.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

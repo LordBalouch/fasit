@@ -1,0 +1,16 @@
+FAKTURA fra Granlund Kantine AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 92224
+Fakturadato: 06.04.2026
+Forfallsdato: 20.04.2026
+Kunde: Nordre Fjellvei Transport AS
+
+Varer og tjenester:
+  Visittkort, 250 stk: 2 x 476,00 = 952,00
+  Lysarmatur LED: 6 x 1 564,00 = 9 384,00
+
+Sum eks. mva: 10 336,00
+Mva 25 %: 2 584,00
+Å betale: 12 920,00 kr
+KID: 320436380272

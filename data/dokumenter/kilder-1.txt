@@ -1,0 +1,14 @@
+Kilder: Sykefravær i Eksempel kommune
+Oppdiktede kilder, laget for å teste KI-svar.
+
+[K1] Sykefraværsrapport 2023
+Det samlede sykefraværet i kommunen var 6,1 prosent i 2023. Barnehagene hadde det høyeste fraværet med 9,7 prosent. Korttidsfraværet utgjorde 1,8 prosent.
+
+[K2] Sykefraværsrapport 2024
+Det samlede sykefraværet falt til 5,4 prosent i 2024. Hjemmetjenesten hadde det høyeste fraværet med 8,9 prosent. Langtidsfraværet sto for to tredeler av fraværet.
+
+[K3] Medarbeiderundersøkelse 2024
+Svarprosenten i undersøkelsen var 72 prosent. Gjennomsnittlig trivsel ble målt til 4,1 på en skala fra 1 til 5. Flest ønsket bedre opplæring i nye systemer.
+
+[K4] Tiltaksplan for nærvær 2025
+Målet er et sykefravær på 5,0 prosent innen utgangen av 2025. Planen har tre tiltak: tettere oppfølging, fleksibel arbeidstid og et eget nærværsteam.

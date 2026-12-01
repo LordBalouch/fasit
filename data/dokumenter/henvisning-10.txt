@@ -1,0 +1,11 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-10, mann, 60 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L90 kneartrose
+Plager: smerter i begge knær, mest i venstre. Varighet 6 måneder.
+Medisiner: Paracetamol ved behov.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

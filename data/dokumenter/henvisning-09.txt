@@ -1,0 +1,11 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-09, mann, 47 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L92 skuldersyndrom
+Plager: smerter i venstre skulder om natten. Varighet 4 måneder.
+Medisiner: Ingen faste medisiner.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

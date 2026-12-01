@@ -1,0 +1,16 @@
+FAKTURA fra Hamarøy Kontorrekvisita AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 76278
+Fakturadato: 11.10.2026
+Forfallsdato: 10.11.2026
+Kunde: Bølgedal Regnskap AS
+
+Varer og tjenester:
+  Lysarmatur LED: 5 x 1 564,00 = 7 820,00
+  Kopipapir A4, eske: 5 x 312,00 = 1 560,00
+  Toner, sort: 2 x 1 196,00 = 2 392,00
+
+Sum eks. mva: 11 772,00
+Mva 25 %: 2 943,00
+Å betale: 14 715,00 kr

@@ -1,0 +1,11 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-07, mann, 77 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L77 forstuing av ankel
+Plager: hevelse og smerter i høyre ankel etter overtråkk. Varighet 12 måneder.
+Medisiner: Paracetamol ved behov.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

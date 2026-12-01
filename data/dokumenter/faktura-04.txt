@@ -1,0 +1,17 @@
+FAKTURA fra Trollvik Trykkeri AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 20723
+Fakturadato: 16.05.2026
+Forfallsdato: 30.05.2026
+Kunde: Bølgedal Regnskap AS
+Deres ref.: Bestilling 6357
+
+Varer og tjenester:
+  Lisens, månedlig: 6 x 596,00 = 3 576,00
+  Renhold kontorlokaler, måned: 2 x 8 400,00 = 16 800,00
+
+Sum eks. mva: 20 376,00
+Mva 25 %: 5 094,00
+Å betale: 25 470,00 kr
+KID: 204346304449

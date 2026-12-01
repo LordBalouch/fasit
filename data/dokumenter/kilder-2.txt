@@ -1,0 +1,14 @@
+Kilder: Kundetilfredshet i Bølgedal Regnskap AS
+Oppdiktede kilder, laget for å teste KI-svar.
+
+[K1] Kundeundersøkelse 2024
+Netto anbefalingsverdi (NPS) var 31. Undersøkelsen fikk 412 svar. Kundene var mest fornøyd med faglig kvalitet.
+
+[K2] Kundeundersøkelse 2025
+Netto anbefalingsverdi (NPS) steg til 38. Undersøkelsen fikk 455 svar. Kundene ga lavest score på hvor raskt de fikk svar.
+
+[K3] Klagelogg 2025
+Byrået registrerte 57 klager i 2025. Den vanligste klagen gjaldt lang svartid. Klagene ble i snitt behandlet på 6 virkedager.
+
+[K4] Strategi 2026
+Målet er en netto anbefalingsverdi på 45 innen 2027. Alle henvendelser skal besvares innen 2 virkedager. Byrået skal ansette to nye rådgivere.

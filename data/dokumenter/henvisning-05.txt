@@ -1,0 +1,12 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-05, kvinne, 31 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L84 ryggsyndrom uten smerteutstråling
+Plager: korsryggsmerter uten utstråling. Varighet 8 måneder.
+Tidligere: behandlet for nakkesmerter (L83) i 2018, nå uten plager.
+Medisiner: Ingen faste medisiner.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

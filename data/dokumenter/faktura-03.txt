@@ -1,0 +1,18 @@
+FAKTURA fra Vestmo IT-drift AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 94518
+Fakturadato: 28.05.2026
+Forfallsdato: 11.06.2026
+Kunde: Kvitlyng Eiendomsdrift AS
+Deres ref.: Bestilling 3352
+
+Varer og tjenester:
+  Kursdag, per deltaker: 5 x 4 800,00 = 24 000,00
+  Kontorstol: 3 x 3 996,00 = 11 988,00
+  Toner, sort: 5 x 1 196,00 = 5 980,00
+
+Sum eks. mva: 41 968,00
+Mva 25 %: 10 492,00
+Å betale: 52 460,00 kr
+KID: 585062705845

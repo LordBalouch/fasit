@@ -1,0 +1,16 @@
+FAKTURA fra Myrvoll Vaktmester AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 16066
+Fakturadato: 11.03.2026
+Forfallsdato: 10.04.2026
+Kunde: Bølgedal Regnskap AS
+
+Varer og tjenester:
+  Vaktmestertime: 3 x 724,00 = 2 172,00
+  Kontorstol: 3 x 3 996,00 = 11 988,00
+
+Sum eks. mva: 14 160,00
+Mva 25 %: 3 540,00
+Å betale: 17 700,00 kr
+KID: 468691408852

@@ -1,0 +1,11 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-04, kvinne, 50 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L86 ryggsyndrom med smerteutstråling
+Plager: korsryggsmerter med utstråling til venstre legg. Varighet 3 måneder.
+Medisiner: Ingen faste medisiner.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

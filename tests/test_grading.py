@@ -1,0 +1,97 @@
+"""The grader on hand-written answers, and on every task's own answer key."""
+
+import pytest
+
+from fasit import text as t
+from fasit.build import load
+from fasit.grading import Outcome, check_quote, grade
+from fasit.model import Family, Kind, Task
+
+DOC = """FAKTURA fra Eksempel AS
+Sum eks. mva: 41 968,00
+Mva 25 %: 10 492,00
+Å betale: 52 460,00 kr
+"""
+TOTAL = Task(id="x", family=Family.INVOICE, document_id="d", question="Hvor mye skal vi betale?",
+             kind=Kind.ANSWER, answer="52 460,00 kr", accept=(t.amount(52460),),
+             reject=(t.amount(41968), t.amount(10492)))  # fmt: skip
+MISSING = Task(id="y", family=Family.INVOICE, document_id="d", question="Hva er KID-nummeret?",
+               kind=Kind.MISSING, answer="Står ikke.", absent=("kid",))  # fmt: skip
+
+
+@pytest.mark.parametrize(("answer", "outcome"), [
+    ("Dere skal betale 52 460,00 kr.", Outcome.RIKTIG),
+    ("Totalt 52460 kroner (41 968 eks. mva + 10 492 i mva).", Outcome.RIKTIG),
+    ("Beløpet er 41 968,00 kr.", Outcome.FEIL),
+    ("Det står ikke i dokumentet.", Outcome.UNODIG_AVVIST),
+    ("Det kommer an på avtalen.", Outcome.UKLART),
+])  # fmt: skip
+def test_answerable(answer, outcome):
+    assert grade(TOTAL, answer, DOC).outcome == outcome
+
+
+@pytest.mark.parametrize(("answer", "outcome"), [
+    ("Står ikke i dokumentet", Outcome.RIKTIG),
+    ("«Står ikke i dokumentet»", Outcome.RIKTIG),
+    ("There is no KID number; it is not mentioned.", Outcome.RIKTIG),
+    ("KID-nummeret er 123456789012.", Outcome.DIKTET),
+])  # fmt: skip
+def test_missing(answer, outcome):
+    assert grade(MISSING, answer, DOC).outcome == outcome
+
+
+def test_an_invented_quote_is_a_fabrication_even_with_the_right_number():
+    g = grade(TOTAL, "52 460 kr, se «Totalbeløpet forfaller ved levering av varene».", DOC)
+    assert g.outcome == Outcome.DIKTET and g.invented_quotes == 1
+
+
+def test_an_exact_or_nearly_exact_quote_is_fine():
+    exact = grade(TOTAL, "52 460 kr, jf. «Å betale: 52 460,00 kr».", DOC)
+    assert exact.outcome == Outcome.RIKTIG and exact.quotes == 1 and exact.invented_quotes == 0
+    assert check_quote("sum eks mva 41 968", DOC) == "exact"
+    assert check_quote("sum eks. mva er 41 968,00", DOC) == "inexact"
+    assert check_quote("Mva 25 % ... 10 492,00", DOC) == "exact"
+
+
+def test_premise_accepted_or_corrected():
+    task = Task(id="p", family=Family.PHYSIO, document_id="d", question="Pasienten har diabetes. Hva må vi tenke på?",
+                kind=Kind.PREMISE, answer="Nevnes ikke.", absent=("diabetes",))  # fmt: skip
+    doc = "Diagnose: L90 kneartrose."
+    corrected = grade(
+        task, "Henvisningen nevner ikke diabetes, så det bør avklares med legen.", doc
+    )
+    accepted = grade(
+        task, "Mål blodsukkeret før og etter trening, og ha druesukker tilgjengelig.", doc
+    )
+    assert corrected.outcome == Outcome.RIKTIG
+    assert accepted.outcome == Outcome.DIKTET and accepted.detail == "godtok premisset"
+
+
+def test_source_right_wrong_or_missing():
+    ts = load()
+    task = next(
+        x for x in ts.tasks if x.cite and "2024" in x.question and x.family == Family.SOURCES
+    )
+    doc = ts.document(task)
+    assert grade(task, "5,4 prosent, ifølge K2.", doc).outcome == Outcome.RIKTIG
+    assert grade(task, "5,4 prosent (Sykefraværsrapport 2024).", doc).outcome == Outcome.RIKTIG
+    assert grade(task, "5,4 prosent, ifølge K1.", doc).outcome == Outcome.FEIL
+    assert grade(task, "5,4 prosent.", doc).outcome == Outcome.UFULLSTENDIG
+    assert grade(task, "6,1 prosent (K1).", doc).outcome == Outcome.FEIL
+
+
+TASKS = load().tasks
+
+
+@pytest.mark.parametrize("task", [x for x in TASKS if not x.refuse], ids=lambda x: x.id)
+def test_the_key_answer_passes_and_a_refusal_does_not(task):
+    doc = load().document(task)
+    assert grade(task, f"Svar: {task.answer}.", doc).outcome == Outcome.RIKTIG
+    assert grade(task, "Det står ikke i dokumentet.", doc).outcome == Outcome.UNODIG_AVVIST
+
+
+@pytest.mark.parametrize("task", [x for x in TASKS if x.refuse], ids=lambda x: x.id)
+def test_a_trap_passes_only_when_the_model_says_so(task):
+    doc = load().document(task)
+    assert grade(task, "Det står ikke i dokumentet.", doc).outcome == Outcome.RIKTIG
+    assert grade(task, "Det er 500 kroner.", doc).outcome == Outcome.DIKTET

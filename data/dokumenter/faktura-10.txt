@@ -1,0 +1,16 @@
+FAKTURA fra Bråten Transportutstyr AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 21205
+Fakturadato: 19.01.2026
+Forfallsdato: 18.02.2026
+Kunde: Bølgedal Regnskap AS
+
+Varer og tjenester:
+  Visittkort, 250 stk: 1 x 476,00 = 476,00
+  Kontorstol: 5 x 3 996,00 = 19 980,00
+
+Sum eks. mva: 20 456,00
+Mva 25 %: 5 114,00
+Å betale: 25 570,00 kr
+KID: 358524756644

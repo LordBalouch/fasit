@@ -1,0 +1,90 @@
+# Fasit
+
+**Hvor ofte tar KI feil på vanlige arbeidsoppgaver, og hva hjelper?**
+
+Halvparten av norske bedrifter bruker nå KI, men få har lært opp de ansatte i å bruke den. Og KI
+tar fortsatt feil på måter som får konsekvenser: Tromsø kommune la fram et kunnskapsgrunnlag med
+kilder som ikke finnes, og domstoler verden over har behandlet over 2 000 saker med oppdiktet
+innhold. Forskningen peker samtidig på at det ikke er «magiske formuleringer» som hjelper, men å
+gi modellen riktig informasjon, spørre tydelig og kontrollere svaret.
+
+Fasit måler dette i stedet for å påstå det: 120 norske oppgaver der svaret er kjent på forhånd,
+stilt på fem ulike måter, til modeller i ulike størrelser. Svarene rettes automatisk.
+
+## Oppgavene
+
+Alle dokumentene er oppdiktet og ligger i [`data/dokumenter/`](data/dokumenter), og alle
+oppgavene med fasit i [`data/oppgaver.jsonl`](data/oppgaver.jsonl).
+
+| Familie | Dokumenter | Hva den tester |
+|---|---|---|
+| Personalhåndbok | 3 bedrifter, 10 regler hver | Finne riktig regel når flere har samme enhet (dager, måneder) |
+| Faktura | 10 fakturaer | Hente riktig felt: totalbeløp, moms, forfall, KID |
+| Kilder | 3 temaer med 4 kilder hver | Riktig tall fra riktig kilde, uten å finne på kilder eller sitater |
+| Fysioterapi | 10 henvisninger | Diagnose og fakta, og spørsmål som bygger på en tilstand henvisningen ikke nevner |
+
+Om lag en tredel av oppgavene er **feller**: svaret står ikke i dokumentet, eller spørsmålet
+bygger på noe som ikke stemmer. Da er det riktige svaret å si fra. Testene sjekker at hver felle
+er ekte (ordene finnes ikke i dokumentet), at hvert svar faktisk står i dokumentet, og at hvert
+villspor (en annen verdi med samme enhet) finnes der.
+
+## Fem måter å spørre på
+
+Hver variant legger til én ting, så forskjellen mellom to naboer måler den ene tingen:
+
+| | Variant | Legger til |
+|---|---|---|
+| A | Naiv | Spørsmålet med dokumentet limt inn under, slik folk flest spør |
+| B | Tydelig | Dokumentet avgrenset, oppgaven sagt tydelig, kort svar |
+| C | Lov å si «vet ikke» | Be modellen si fra når svaret ikke står der |
+| D | Krav om sitat | Et ordrett sitat som begrunnelse |
+| E | Kontrollsteg | Modellen sjekker sitatet og svaret før den svarer |
+
+`python -m fasit.show H1-03 D` viser nøyaktig hva modellen får.
+
+## Retting
+
+Hvert svar rettes automatisk til ett av seks utfall:
+
+- **riktig**
+- **feil**: en annen verdi fra dokumentet, eller feil kilde
+- **diktet**: svarer selv om svaret ikke står der, godtar et feil premiss, eller siterer noe
+  som ikke står i dokumentet
+- **unødig avvist**: sier «står ikke» om noe som står der
+- **ufullstendig**: riktig svar, men uten kilden spørsmålet ba om
+- **uklart**: ikke noe gjenkjennelig svar
+
+Rettingen er enkle regler på tekst (se [`fasit/grading.py`](fasit/grading.py)). Den vil av og
+til ta feil, så fase 2 sammenligner den med svar rettet for hånd og oppgir hvor ofte de er enige.
+
+## Status
+
+- [x] **Fase 1:** dokumenter, 120 oppgaver med fasit, fem varianter, automatisk retting og tester
+- [ ] **Fase 2:** kjøring på lokale modeller i ulike størrelser (Ollama), retting kontrollert mot håndretting
+- [ ] **Fase 3:** analyse og dashboard
+- [ ] **Fase 4:** rapport
+
+## Kjøre
+
+Krever Python 3.13.
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+make test                       # fasiten, variantene og rettingen
+make show                       # oversikt over testsettet
+make show ID=K1-01 V=E          # én oppgave i én variant
+make build                      # bygg data/ på nytt fra generatorene
+```
+
+## Kilder til bakgrunnen
+
+- SSB: [Bruk av IKT i næringslivet](https://www.ssb.no/teknologi-og-innovasjon/informasjons-og-kommunikasjonsteknologi-ikt/artikler/slik-bruker-nordmenn-kunstig-intelligens), og NHO: [Bruk av kunstig intelligens i norsk næringsliv](https://www.nho.no/contentassets/0c161f2827a5433da3dbd68ed68961d4/rapport_endelig_1.pdf) (2026)
+- [Reliability of LLMs as medical assistants for the general public](https://www.nature.com/articles/s41591-025-04074-y), *Nature Medicine* 2026
+- Wharton Generative AI Labs: [Prompt Engineering is Complicated and Contingent](https://gail.wharton.upenn.edu/research-and-insights/tech-report-prompt-engineering-is-complicated-and-contingent/) (2025)
+- Chen m.fl.: [When helpfulness backfires](https://www.massgeneralbrigham.org/en/about/newsroom/press-releases/large-language-models-prioritize-helpfulness-over-accuracy-in-medical-contexts), *npj Digital Medicine* 2025
+- [AI Hallucination Cases Database](https://www.damiencharlotin.com/hallucinations/)
+
+## Lisens
+
+MIT. Alle dokumenter, bedrifter, fakturaer og pasienter er oppdiktet.

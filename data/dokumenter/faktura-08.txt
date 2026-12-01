@@ -1,0 +1,17 @@
+FAKTURA fra Sandeid Kurs og Konferanse AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 68146
+Fakturadato: 18.09.2026
+Forfallsdato: 02.10.2026
+Kunde: Nordre Fjellvei Transport AS
+Deres ref.: Bestilling 3070
+
+Varer og tjenester:
+  Kopipapir A4, eske: 1 x 312,00 = 312,00
+  Kursdag, per deltaker: 5 x 4 800,00 = 24 000,00
+  Visittkort, 250 stk: 2 x 476,00 = 952,00
+
+Sum eks. mva: 25 264,00
+Mva 25 %: 6 316,00
+Å betale: 31 580,00 kr

@@ -1,0 +1,12 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-06, kvinne, 74 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L83 nakkesyndrom
+Plager: nakkesmerter og hodepine etter lange dager ved PC. Varighet 4 måneder.
+Tidligere: behandlet for korsryggsmerter (L84) i 2021, nå uten plager.
+Medisiner: Ibuprofen ved behov.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

@@ -1,0 +1,17 @@
+FAKTURA fra Holtan Møbler AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 61972
+Fakturadato: 19.09.2026
+Forfallsdato: 19.10.2026
+Kunde: Kvitlyng Eiendomsdrift AS
+Deres ref.: Bestilling 5183
+
+Varer og tjenester:
+  Lysarmatur LED: 6 x 1 564,00 = 9 384,00
+  Kopipapir A4, eske: 4 x 312,00 = 1 248,00
+  Kursdag, per deltaker: 2 x 4 800,00 = 9 600,00
+
+Sum eks. mva: 20 232,00
+Mva 25 %: 5 058,00
+Å betale: 25 290,00 kr

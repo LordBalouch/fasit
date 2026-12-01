@@ -1,0 +1,12 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-03, kvinne, 59 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L92 skuldersyndrom
+Plager: smerter i høyre skulder ved løft over hodehøyde. Varighet 6 måneder.
+Tidligere: behandlet for ankelforstuing (L77) i 2021, nå uten plager.
+Medisiner: Ibuprofen ved behov.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

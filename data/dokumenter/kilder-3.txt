@@ -1,0 +1,14 @@
+Kilder: Energibruk i Kvitlyng Eiendomsdrift AS
+Oppdiktede kilder, laget for å teste KI-svar.
+
+[K1] Energirapport 2023
+Byggene brukte 412 000 kWh i 2023. Oppvarming sto for 58 prosent av forbruket. Forbruket økte i de kaldeste månedene.
+
+[K2] Energirapport 2024
+Byggene brukte 365 000 kWh i 2024, en nedgang på 11 prosent fra året før. Nedgangen skyldes i hovedsak ny styring av varmeanlegget.
+
+[K3] Tilstandsvurdering ventilasjon 2024
+Ventilasjonsaggregatet er fra 2004 og har passert forventet levetid. Det anbefales skiftet ut innen 2027.
+
+[K4] Budsjett 2025
+Det er satt av 1,8 millioner kroner til energitiltak i 2025. Største post er nytt ventilasjonsaggregat.

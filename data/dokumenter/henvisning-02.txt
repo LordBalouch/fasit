@@ -1,0 +1,12 @@
+HENVISNING TIL FYSIOTERAPI
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Pasient: P-02, mann, 78 år
+Henvisende lege: fastlege ved Eksempel legesenter
+
+Diagnose: L89 hofteartrose
+Plager: smerter i venstre hofte og lyske ved gange og trapper. Varighet 3 måneder.
+Tidligere: behandlet for nakkesmerter (L83) i 2022, nå uten plager.
+Medisiner: Paracetamol ved behov.
+
+Spørsmål til fysioterapeut: Vurdering og oppstart av opptrening.

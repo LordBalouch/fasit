@@ -1,0 +1,17 @@
+FAKTURA fra Lysgaard Renhold AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 61561
+Fakturadato: 06.09.2026
+Forfallsdato: 20.09.2026
+Kunde: Nordre Fjellvei Transport AS
+Deres ref.: Bestilling 4339
+
+Varer og tjenester:
+  Visittkort, 250 stk: 3 x 476,00 = 1 428,00
+  Renhold kontorlokaler, måned: 2 x 8 400,00 = 16 800,00
+
+Sum eks. mva: 18 228,00
+Mva 25 %: 4 557,00
+Å betale: 22 785,00 kr
+KID: 235340821273

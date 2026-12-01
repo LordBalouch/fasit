@@ -1,0 +1,16 @@
+FAKTURA fra Skjærvik Elektro AS
+Oppdiktet dokument, laget for å teste KI-svar.
+
+Fakturanummer: 81742
+Fakturadato: 13.05.2026
+Forfallsdato: 12.06.2026
+Kunde: Kvitlyng Eiendomsdrift AS
+
+Varer og tjenester:
+  Toner, sort: 1 x 1 196,00 = 1 196,00
+  Lysarmatur LED: 4 x 1 564,00 = 6 256,00
+
+Sum eks. mva: 7 452,00
+Mva 25 %: 1 863,00
+Å betale: 9 315,00 kr
+KID: 058827353279
