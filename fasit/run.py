@@ -36,7 +36,7 @@ NUM_CTX = 8192
 # A cap on answer length. Small models sometimes repeat themselves forever, and without a cap
 # the request never ends. No answer before the cap was set was longer than 1331 tokens.
 MAX_TOKENS = 2048
-TIMEOUT = 600
+TIMEOUT = 240  # the longest normal answer (2048 tokens) takes about 150 s
 
 
 @dataclass(frozen=True)
