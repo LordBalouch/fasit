@@ -49,7 +49,10 @@ class Model:
 
 MODELS = [
     Model("qwen3:1.7b", "qwen3", 1.7, False),
-    Model("qwen3:4b", "qwen3", 4, False),
+    # Not "qwen3:4b": in Ollama that tag is now the newer thinking-only 2507 model, which writes
+    # its reasoning into the answer whatever `think` says. "4b-q4_K_M" is the same generation
+    # as 1.7b, 8b and 14b (context length 40960; "8b" and "8b-q4_K_M" are the same file).
+    Model("qwen3:4b-q4_K_M", "qwen3", 4, False),
     Model("qwen3:8b", "qwen3", 8, False),
     Model("qwen3:14b", "qwen3", 14, False),
     Model("gpt-oss:20b", "gpt-oss", 20, "low"),

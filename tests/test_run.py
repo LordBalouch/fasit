@@ -63,11 +63,11 @@ def test_score_grades_the_key_answers_as_right(results, monkeypatch):
         return "Det står ikke i dokumentet." if task.refuse else f"Svar: {task.answer}"
 
     monkeypatch.setattr(run, "ask", fake_ask(answer))
-    run.run(run.model("qwen3:4b"), rounds=1)
+    run.run(run.model("qwen3:4b-q4_K_M"), rounds=1)
     graded = score.grade_all()
     assert len(graded) == 600
     assert all(g["outcome"] == "riktig" for g in graded)
-    assert "qwen3:4b" in score.table(graded)
+    assert "qwen3:4b-q4_K_M" in score.table(graded)
 
 
 def test_sample_is_spread_over_outcomes_and_fixed():

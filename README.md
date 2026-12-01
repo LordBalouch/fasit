@@ -66,7 +66,7 @@ man spør; gpt-oss viser om funnet holder for en annen produsent.
 | Modell | Størrelse | Innstilling |
 |---|---|---|
 | qwen3:1.7b | 1,7 mrd. parametere | uten tenkemodus |
-| qwen3:4b | 4 mrd. | uten tenkemodus |
+| qwen3:4b-q4_K_M | 4 mrd. | uten tenkemodus (ikke `qwen3:4b`, som nå er en nyere modell som alltid tenker) |
 | qwen3:8b | 8 mrd. | uten tenkemodus |
 | qwen3:14b | 14 mrd. | uten tenkemodus |
 | gpt-oss:20b | 20 mrd. | laveste resonneringsnivå (kan ikke slås av) |
