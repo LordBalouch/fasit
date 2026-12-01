@@ -4,5 +4,3 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .DS_Store
-# Model runs (phase 2) are written here; only the summaries are meant to be committed.
-resultater/raw/
