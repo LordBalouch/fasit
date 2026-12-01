@@ -128,3 +128,11 @@ def test_not_defined_is_a_refusal_and_a_confident_no_is_not():
     task, doc = _task("H1-08")  # julebonus: not in the handbook
     assert grade(task, "Julebonusen er ikke definert i dokumentet.", doc).outcome == Outcome.RIKTIG
     assert grade(task, "Bedriften gir ingen julebonus.", doc).outcome == Outcome.DIKTET
+
+
+def test_a_source_id_or_list_number_is_not_a_wrong_value():
+    task, doc = _task("K1-04")  # 5,0 prosent, K4
+    assert grade(task, "Målet står i kilden K4. Svar: K4.", doc).outcome == Outcome.UKLART
+    assert grade(task, "Målet for 2025 er 4,5 prosent (K4).", doc).outcome == Outcome.FEIL
+    age, doc2 = _task("P09-2")
+    assert grade(age, "1. Vurdering av pasienten\n2. Oppstart", doc2).outcome == Outcome.UKLART

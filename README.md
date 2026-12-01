@@ -57,10 +57,29 @@ Hvert svar rettes automatisk til ett av seks utfall:
 Rettingen er enkle regler på tekst (se [`fasit/grading.py`](fasit/grading.py)). Den vil av og
 til ta feil, så fase 2 sammenligner den med svar rettet for hånd og oppgir hvor ofte de er enige.
 
+## Modellene
+
+Alle kjøres lokalt med [Ollama](https://ollama.com), så ingenting sendes ut og ingenting koster
+penger. Fire størrelser fra samme familie viser om større modeller er mindre følsomme for hvordan
+man spør; gpt-oss viser om funnet holder for en annen produsent.
+
+| Modell | Størrelse | Innstilling |
+|---|---|---|
+| qwen3:1.7b | 1,7 mrd. parametere | uten tenkemodus |
+| qwen3:4b | 4 mrd. | uten tenkemodus |
+| qwen3:8b | 8 mrd. | uten tenkemodus |
+| qwen3:14b | 14 mrd. | uten tenkemodus |
+| gpt-oss:20b | 20 mrd. | laveste resonneringsnivå (kan ikke slås av) |
+
+Felles for alle: seed = runde (1, 2, 3 …), modellens egen standardtemperatur, 8192 tokens
+kontekst og høyst 2048 tokens per svar. Et svar som når taket, merkes. Alle innstillinger lagres
+med hvert svar i [`resultater/svar/`](resultater/svar).
+
 ## Status
 
 - [x] **Fase 1:** dokumenter, 120 oppgaver med fasit, fem varianter, automatisk retting og tester
-- [ ] **Fase 2:** kjøring på lokale modeller i ulike størrelser (Ollama), retting kontrollert mot håndretting
+- [x] **Fase 2:** kjøring på fem lokale modeller (Ollama), rettingen forbedret etter ekte svar
+- [ ] Håndretting av et utvalg på 150 svar, og hvor ofte den automatiske rettingen er enig
 - [ ] **Fase 3:** analyse og dashboard
 - [ ] **Fase 4:** rapport
 
@@ -75,6 +94,16 @@ make test                       # fasiten, variantene og rettingen
 make show                       # oversikt over testsettet
 make show ID=K1-01 V=E          # én oppgave i én variant
 make build                      # bygg data/ på nytt fra generatorene
+```
+
+Kjøre modellene (krever [Ollama](https://ollama.com) og modellene lastet ned med `ollama pull`):
+
+```bash
+.venv/bin/python -m fasit.run                  # alle modeller, én runde (kan stoppes og startes igjen)
+.venv/bin/python -m fasit.run qwen3:4b         # én modell
+.venv/bin/python -m fasit.score                # rett alle svar og vis en tabell
+.venv/bin/python -m fasit.handgrade            # rett et utvalg selv, uten å se den automatiske rettingen
+.venv/bin/python -m fasit.handgrade --compare  # hvor ofte du og rettingen er enige
 ```
 
 ## Kilder til bakgrunnen

@@ -98,6 +98,15 @@ def strip_instructions(answer: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def other_numbers(text: str, question: str) -> list[str]:
+    """Numbers that look like an attempt at a value: not a source id (K4), not a list marker
+    ("1. Vurdering"), and not a number the question itself contains (a year, say)."""
+    text = re.sub(r"\bk\d\b", " ", text)
+    text = re.sub(r"(?:^|\s)\d{1,2}\.\s+(?=[a-zæøå*#])", " ", text)
+    asked = set(re.findall(r"\d+", t.normalize(question)))
+    return [n for n in re.findall(r"\d+", text) if n not in asked]
+
+
 def grade(task: Task, answer: str, document: str) -> Grade:
     answer = strip_instructions(answer)
     text = answer
@@ -120,7 +129,7 @@ def grade(task: Task, answer: str, document: str) -> Grade:
     if not hit:
         if wrong:
             return Grade(Outcome.FEIL, "valgte en annen verdi fra dokumentet", **counts)
-        if re.search(r"\d", task.answer) and re.search(r"\d", text) and not refused:
+        if re.search(r"\d", task.answer) and other_numbers(text, task.question) and not refused:
             return Grade(Outcome.FEIL, "oppga en annen verdi", **counts)
         if refused:
             return Grade(Outcome.UNODIG_AVVIST, "sa at svaret ikke står der", **counts)
