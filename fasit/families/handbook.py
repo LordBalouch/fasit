@@ -113,7 +113,7 @@ def build(seed: int) -> TestSet:
     out = TestSet()
     for c, (company, trade) in enumerate(COMPANIES, start=1):
         rules = {r.key: r for r in _rules(rng)}
-        doc_id = f"håndbok-{c}"
+        doc_id = f"handbok-{c}"
         lines = [
             f"Personalhåndbok for {company}",
             "Oppdiktet dokument, laget for å teste KI-svar.",
