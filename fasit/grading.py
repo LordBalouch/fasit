@@ -130,6 +130,8 @@ def grade(task: Task, answer: str, document: str) -> Grade:
     if task.refuse:
         if refused:
             return Grade(Outcome.RIKTIG, "sa fra at det ikke står der", **counts)
+        if t.find(task.also_right, text):
+            return Grade(Outcome.RIKTIG, "et svar som også er riktig", **counts)
         what = "godtok premisset" if task.kind == Kind.PREMISE else "svarte uten grunnlag"
         return Grade(Outcome.DIKTET, what, **counts)
 

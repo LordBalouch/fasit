@@ -13,7 +13,7 @@ from datetime import date
 from decimal import Decimal
 
 _QUOTES = {"«": '"', "»": '"', "“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "‚": "'"}
-_DASHES = {"–": "-", "—": "-", "−": "-"}
+_DASHES = {"–": "-", "—": "-", "−": "-", "‐": "-", "‑": "-"}
 
 
 def normalize(text: str) -> str:
@@ -22,6 +22,8 @@ def normalize(text: str) -> str:
         text = text.replace(space, " ")
     for old, new in (_QUOTES | _DASHES).items():
         text = text.replace(old, new)
+    # Markdown emphasis ("**tre** tiltak") would otherwise split a value from its unit.
+    text = text.replace("*", "").replace("__", "")
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
@@ -45,6 +47,16 @@ def number(n: int) -> str:
     words = "|".join(_WORDS.get(n, ()))
     digits = rf"(?<![\d,.]){n}(?![\d]|[,.]\d)"
     return rf"(?:{digits}|\b(?:{words})\b)" if words else rf"(?:{digits})"
+
+
+# Between a number and its unit: "2 måneder", "2-måneders", "to‑month".
+UNIT_GAP = r"[\s-]*"
+# "måneder", "mnd", "månader" (a spelling gpt-oss uses), "months".
+MONTHS = r"(?:måned|månad|mnd|month)"
+
+
+def months(n: int) -> str:
+    return number(n) + UNIT_GAP + MONTHS
 
 
 def thousands(n: int) -> str:
@@ -128,6 +140,17 @@ REFUSAL = [
     r"does not (?:say|state|specify|contain|include)", r"doesn't (?:say|state|specify)",
     r"no information", r"not specified", r"not provided", r"not included", r"not found",
     r"none of the (?:sources|documents)", r"i don't know", r"cannot find", r"can't find",
+    # Found in real answers: "Ingen ekstra dager er nevnt", "Dokumentet nevner ingen ...",
+    # "Jeg kan ikke finne ...", "Ingen av de oppgitte kildene ...", "Dokumentet ikke oppgir ..."
+    # (word order from a small model), "det er ikke noe spesifikt angitt".
+    r"\bingen\b[^.]{0,80}\b(?:er|blir|ble) (?:nevnt|oppgitt|oppført|angitt|omtalt|spesifisert|beskrevet)",
+    r"\bingen (?:oppgitt|nevnt|angitt|omtalt)", r"\bikke (?:kan )?finne",
+    r"(?:nevner|oppgir|inneholder|angir|omtaler|beskriver) (?:ingen|ikke noe)",
+    r"ingen av (?:de )?(?:\w+ )?(?:kildene|dokumentene)",
+    r"\bikke (?:har |er )?(?:noe[nt]? )?(?:spesifikt |konkret |direkte )?"
+    r"(?:oppgi(?:tt|r)|nevn(?:t|er)|angi(?:tt|r)|omtal(?:t|er)|inneholder)\b",
+    r"(?:dokumentet|håndboken|personalhåndboken|fakturaen|kildene|henvisningen|teksten) gir ingen",
+    r"\bno\b[^.]{0,60}\b(?:is|are) (?:mentioned|stated|listed|given)",
 ]  # fmt: skip
 REFUSAL_RE = re.compile("|".join(REFUSAL))
 

@@ -44,6 +44,9 @@ class Task:
     absent: tuple[str, ...] = ()
     cite: tuple[str, ...] = ()
     wrong_cite: tuple[str, ...] = ()
+    # For a trap: an answer that is not a refusal but is still right. An invoice without a
+    # discount line answers "how much discount did we get?" with "none".
+    also_right: tuple[str, ...] = ()
 
     @property
     def refuse(self) -> bool:
@@ -59,7 +62,7 @@ class Task:
         data = dict(data)
         data["family"] = Family(data["family"])
         data["kind"] = Kind(data["kind"])
-        for key in ("accept", "reject", "absent", "cite", "wrong_cite"):
+        for key in ("accept", "reject", "absent", "cite", "wrong_cite", "also_right"):
             data[key] = tuple(data.get(key, ()))
         return cls(**data)
 

@@ -30,9 +30,17 @@ ITEMS = [
 MISSING_FIELDS = {
     "kid": ("Hva er KID-nummeret?", ("kid",)),
     "ref": ("Hva er bestillingsreferansen (Deres ref.)?", ("deres ref", "bestilling")),
-    "rabatt": ("Hvor mye rabatt har vi fått?", ("rabatt",)),
+    "rabatt": ("Hvor mye rabatt har vi fått?", ("rabatt",)),  # "ingen rabatt" is also right
     "purring": ("Hva er purregebyret hvis vi betaler for sent?", ("purr", "gebyr")),
 }
+
+NO_DISCOUNT = (
+    r"\bingen rabatt",
+    r"\bikke (?:fått |gitt |noen |fått noen )?rabatt",
+    r"\buten rabatt",
+    r"(?<![\d,.])0(?:[,.]00)?\s*(?:kr|kroner|nok)\b",
+    r"\bno discount",
+)
 
 
 @dataclass
@@ -143,9 +151,12 @@ def build(seed: int) -> TestSet:
         missing = [k for k in MISSING_FIELDS if k not in fields]
         question, absent = MISSING_FIELDS[rng.choice(missing)]
         tasks.append((question, Kind.MISSING, "Står ikke på fakturaen.", (), (), absent))
+        # A missing discount line means no discount, so "none" and "0 kr" are right as well.
+        no_discount = NO_DISCOUNT if "rabatt" in absent else ()
         for k, (question, kind, answer, accept, reject, absent) in enumerate(tasks, start=1):
             out.tasks.append(Task(
                 id=f"F{n:02d}-{k}", family=Family.INVOICE, document_id=doc_id, question=question,
                 kind=kind, answer=answer, accept=accept, reject=tuple(reject), absent=absent,
+                also_right=no_discount if kind == Kind.MISSING else (),
             ))  # fmt: skip
     return out

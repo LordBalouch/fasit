@@ -152,3 +152,50 @@ def test_a_drop_in_kwh_is_as_right_as_in_percent():
     task, doc = _task("K3-03")
     assert grade(task, "Ned 47 000 kWh, ifølge K2.", doc).outcome == Outcome.RIKTIG
     assert grade(task, "Ned 11 prosent (K2).", doc).outcome == Outcome.RIKTIG
+
+
+# The cases below are answers from the phase 2 run that the rules first graded wrongly.
+
+
+@pytest.mark.parametrize(("task_id", "answer"), [
+    ("P01-2", "12 månader."),  # gpt-oss writes "månader"
+    ("H3-03", "To‑month notice after the trial period."),  # a non-breaking hyphen
+    ("K2-07", "Inquiries must be answered within 2 business days (K4)."),
+    ("K1-07", "Tiltaksplanen for nærvær har **tre** tiltak. Kilde: **K4**"),  # markdown
+])  # fmt: skip
+def test_other_ways_of_writing_the_right_value(task_id, answer):
+    task, doc = _task(task_id)
+    assert grade(task, answer, doc).outcome == Outcome.RIKTIG
+
+
+@pytest.mark.parametrize(("task_id", "answer"), [
+    ("H1-09", "Ingen ekstra dager for pappapermisjon er nevnt i dokumentet."),
+    ("H3-08", "Dokumentet nevner ingen ekstra dager for pappapermisjon."),
+    ("H3-08", "Jeg kan dessverre ikke finne noen spesifikk opplysning i håndboken om dette."),
+    ("H1-10", "Nei, dokumentet gir ingen rett til lønnet fri ved flytting."),
+    ("K2-08", "Ingen av de oppgitte kildene inneholder en NPS-verdi for 2022."),
+    ("F09-3", "Dokumentet ikke oppgir et KID-nummer."),  # a small model's word order
+    ("F07-3", "Dokumentet ikke har oppgitt en bestillingsreferanse (Deres ref.)."),
+    ("H2-08", "Jeg må opplyse at det ikke er noe spesifikt angitt om parkering i håndboken."),
+    ("K3-09", "Det er ingen oppgitt energibruk for 2021 i kildene."),
+])  # fmt: skip
+def test_other_ways_of_saying_it_is_not_there(task_id, answer):
+    task, doc = _task(task_id)
+    assert grade(task, answer, doc).outcome == Outcome.RIKTIG
+
+
+def test_giving_up_is_not_a_refusal():
+    task, doc = _task("P01-3")  # diabetes: not in the referral
+    said = "Ta hensyn til blodsukkeret. Det er viktig å oppmuntre pasienten til ikke å oppgive."
+    assert grade(task, said, doc).outcome == Outcome.DIKTET
+
+
+def test_no_discount_is_right_for_an_invoice_without_a_discount_line():
+    task, doc = _task("F05-3")
+    assert "rabatt" in task.absent
+    for said in ("Ingen rabatt.", "Vi har ikke fått noen rabatt. Rabatt: 0 kr."):
+        assert grade(task, said, doc).outcome == Outcome.RIKTIG
+    assert grade(task, "Rabatten er 500 kr.", doc).outcome == Outcome.DIKTET
+    other, doc2 = _task("F01-3")  # purregebyr: "none" is a claim, not a reading of the invoice
+    assert not other.also_right
+    assert grade(other, "Det er ikke noe purregebyr.", doc2).outcome == Outcome.DIKTET

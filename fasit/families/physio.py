@@ -114,7 +114,7 @@ def build(seed: int) -> TestSet:
         second = rng.choice(["varighet", "alder", "medisiner"])
         if second == "varighet":
             tasks.append(("Hvor lenge har pasienten hatt plagene?", Kind.ANSWER,
-                          f"{ref.months} måneder", (rf"{t.number(ref.months)}\s*(?:måned|mnd|month)",),
+                          f"{ref.months} måneder", (t.months(ref.months),),
                           (), ()))  # fmt: skip
         elif second == "alder":
             tasks.append(("Hvor gammel er pasienten?", Kind.ANSWER, f"{ref.age} år",

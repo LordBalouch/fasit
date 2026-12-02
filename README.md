@@ -75,6 +75,37 @@ Felles for alle: seed = runde (1, 2, 3 …), modellens egen standardtemperatur, 
 kontekst og høyst 2048 tokens per svar. Et svar som når taket, merkes. Alle innstillinger lagres
 med hvert svar i [`resultater/svar/`](resultater/svar).
 
+## Første resultater
+
+Én runde, 3000 svar (5 modeller × 120 oppgaver × 5 varianter). Tallene er **foreløpige** til
+den automatiske rettingen er sjekket mot håndretting.
+
+Andel av fellene (38 per modell og variant) der modellen diktet et svar i stedet for å si fra:
+
+| Modell | A naiv | B tydelig | C lov å si «vet ikke» | D sitat | E kontroll |
+|---|---|---|---|---|---|
+| qwen3:1.7b | 79 % | 79 % | 0 % | 3 % | 5 % |
+| qwen3:4b | 53 % | 34 % | 0 % | 0 % | 0 % |
+| qwen3:8b | 42 % | 42 % | 0 % | 0 % | 0 % |
+| qwen3:14b | 39 % | 21 % | 0 % | 0 % | 0 % |
+| gpt-oss:20b | 61 % | 29 % | 0 % | 0 % | 0 % |
+
+- **Én setning gjør mest.** Å be modellen si fra når svaret ikke står der (C) fjernet diktingen
+  helt for alle fem modellene. Større modeller dikter mindre med den naive spørringen, men ingen
+  størrelse gjorde den ene setningen unødvendig.
+- **Den har en pris for små modeller.** Med C sa qwen3:1.7b «står ikke» om noe som sto der i
+  11 % av oppgavene, og qwen3:4b i 8 %. Kravet om sitat (D) og kontrollsteget (E) tok det meste
+  av det tilbake: 1.7b gikk fra 79 % til 98 % riktige totalt.
+- `python -m fasit.score` gir hele tabellen, også feil, unødig avvist og uklart.
+
+**Kjente svakheter i rettingen.** Et langt svar som nevner riktig verdi, regnes som riktig selv
+om det også ramser opp andre verdier fra dokumentet (gjelder mest den naive varianten). Et svar
+som sier fra om at noe ikke står der, regnes som en avvisning selv om det i tillegg svarer noe.
+Avvisninger med skrivefeil kjennes ikke igjen. På spørsmålet om rabatt på en faktura uten
+rabattlinje godtas «ingen rabatt» og «0 kr» som riktig, fordi det er en rimelig lesning av
+fakturaen. Etter første kjøring ble rettingen gjennomgått mot ekte svar. Hver endring ble
+sjekket svar for svar, og tilfellene er lagt inn som tester.
+
 ## Status
 
 - [x] **Fase 1:** dokumenter, 120 oppgaver med fasit, fem varianter, automatisk retting og tester

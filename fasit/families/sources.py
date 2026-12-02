@@ -67,7 +67,7 @@ SETS = [
             ("Hvor mange klager kom inn i 2025?", "K3", r"(?<![\d,.])57(?![\d])", (), "57 klager"),
             ("Hva var den vanligste klagen?", "K3", r"svartid|svar\s*tid|tid (?:det tok )?før (?:de fikk )?svar", (), "Lang svartid"),
             ("Hva er målet for NPS?", "K4", r"(?<![\d,.])45(?![\d])", (r"(?<![\d,.])38(?![\d])",), "45 innen 2027"),
-            ("Hvor raskt skal henvendelser besvares?", "K4", rf"{t.number(2)}\s*(?:virke|arbeids)?dag", (rf"{t.number(6)}\s*(?:virke|arbeids)?dag",), "Innen 2 virkedager"),
+            ("Hvor raskt skal henvendelser besvares?", "K4", rf"{t.number(2)}{t.UNIT_GAP}(?:(?:virke|arbeids)?dag|(?:business|working) day)", (rf"{t.number(6)}{t.UNIT_GAP}(?:(?:virke|arbeids)?dag|(?:business|working) day)",), "Innen 2 virkedager"),
         ],
         "missing": [
             ("Hva var NPS i 2022?", ("2022",)),
