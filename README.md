@@ -98,6 +98,13 @@ Andel av fellene (38 per modell og variant) der modellen diktet et svar i stedet
   av det tilbake: 1.7b gikk fra 79 % til 98 % riktige totalt.
 - `python -m fasit.score` gir hele tabellen, også feil, unødig avvist og uklart.
 
+**Modellene kunne se at det var en test.** Hvert dokument begynner med «Oppdiktet dokument,
+laget for å teste KI-svar», og noen modeller nevner det i svaret (57 av 3000, nesten alle i
+variant A). Linjen sier ikke hva som testes eller hva som er riktig. Om den påvirker modellene,
+er det mest sannsynlig i retning av mer forsiktighet. Likevel diktet de i 39–79 % av fellene
+med den naive spørringen, så tallene er heller for lave enn for høye. Retningen er antatt, ikke
+målt: et kontrollforsøk uten linjen er en mulig utvidelse.
+
 **Kjente svakheter i rettingen.** Et langt svar som nevner riktig verdi, regnes som riktig selv
 om det også ramser opp andre verdier fra dokumentet (gjelder mest den naive varianten). Et svar
 som sier fra om at noe ikke står der, regnes som en avvisning selv om det i tillegg svarer noe.
