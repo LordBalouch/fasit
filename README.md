@@ -133,6 +133,7 @@ Kjøre modellene (krever [Ollama](https://ollama.com) og modellene lastet ned me
 .venv/bin/python -m fasit.run                  # alle modeller, én runde (kan stoppes og startes igjen)
 .venv/bin/python -m fasit.run qwen3:4b         # én modell
 .venv/bin/python -m fasit.score                # rett alle svar og vis en tabell
+.venv/bin/python -m fasit.les                  # les oppgavene og alle svarene i nettleseren (uten rettingen)
 .venv/bin/python -m fasit.handgrade            # rett et utvalg selv, uten å se den automatiske rettingen
 .venv/bin/python -m fasit.handgrade --compare  # hvor ofte du og rettingen er enige
 ```
