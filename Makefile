@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: build show test lint fmt run score
+.PHONY: build show test lint fmt run score dashboard les
 
 # Rebuilds data/ from the generators. The tests fail if the committed files differ.
 build:
@@ -28,3 +28,11 @@ run:
 
 score:
 	$(PY) -m fasit.score
+
+# The results as one web page, docs/index.html (no internet needed, can be GitHub Pages).
+dashboard:
+	$(PY) -m fasit.dashboard
+
+# Every task and answer in the browser, without the automatic grades.
+les:
+	$(PY) -m fasit.les

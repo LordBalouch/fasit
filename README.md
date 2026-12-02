@@ -77,6 +77,10 @@ med hvert svar i [`resultater/svar/`](resultater/svar).
 
 ## Første resultater
 
+Hele analysen ligger som én nettside i [`docs/index.html`](docs/index.html): grafer, eksempler,
+usikkerhet og parvise tester. Den trenger verken internett eller installasjon
+(`make dashboard` lager den på nytt).
+
 Én runde, 3000 svar (5 modeller × 120 oppgaver × 5 varianter). Tallene er **foreløpige** til
 den automatiske rettingen er sjekket mot håndretting.
 
@@ -118,7 +122,7 @@ sjekket svar for svar, og tilfellene er lagt inn som tester.
 - [x] **Fase 1:** dokumenter, 120 oppgaver med fasit, fem varianter, automatisk retting og tester
 - [x] **Fase 2:** kjøring på fem lokale modeller (Ollama), rettingen forbedret etter ekte svar
 - [ ] Håndretting av et utvalg på 150 svar, og hvor ofte den automatiske rettingen er enig
-- [ ] **Fase 3:** analyse og dashboard
+- [x] **Fase 3:** analyse og dashboard ([`docs/index.html`](docs/index.html))
 - [ ] **Fase 4:** rapport
 
 ## Kjøre
@@ -140,6 +144,7 @@ Kjøre modellene (krever [Ollama](https://ollama.com) og modellene lastet ned me
 .venv/bin/python -m fasit.run                  # alle modeller, én runde (kan stoppes og startes igjen)
 .venv/bin/python -m fasit.run qwen3:4b         # én modell
 .venv/bin/python -m fasit.score                # rett alle svar og vis en tabell
+.venv/bin/python -m fasit.dashboard            # analysen som nettside: docs/index.html
 .venv/bin/python -m fasit.les                  # les oppgavene og alle svarene i nettleseren (uten rettingen)
 .venv/bin/python -m fasit.handgrade            # rett et utvalg selv, uten å se den automatiske rettingen
 .venv/bin/python -m fasit.handgrade --compare  # hvor ofte du og rettingen er enige
