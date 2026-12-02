@@ -94,7 +94,8 @@ SETS = [
         "answered": [
             ("Hvor mye energi brukte byggene i 2024?", "K2", t.thousands(365000) + r"\s*kwh", (t.thousands(412000) + r"\s*kwh",), "365 000 kWh"),
             ("Hvor mye energi brukte byggene i 2023?", "K1", t.thousands(412000) + r"\s*kwh", (t.thousands(365000) + r"\s*kwh",), "412 000 kWh"),
-            ("Hvor mye gikk energibruken ned fra 2023 til 2024?", "K2", t.percent("11"), (t.percent("58"),), "11 prosent"),
+            # 412 000 - 365 000 = 47 000 kWh is an equally right answer to "how much".
+            ("Hvor mye gikk energibruken ned fra 2023 til 2024?", "K2", t.percent("11") + "|" + t.thousands(47000) + r"\s*kwh", (t.percent("58"),), "11 prosent (47 000 kWh)"),
             ("Hvor stor andel av forbruket gikk til oppvarming i 2023?", "K1", t.percent("58"), (t.percent("11"),), "58 prosent"),
             ("Hvor gammelt er ventilasjonsaggregatet?", "K3", r"(?<![\d,.])2004(?![\d])|\b2[0-9] år", (), "Fra 2004"),
             ("Når bør ventilasjonsaggregatet skiftes ut?", "K3", r"(?<![\d,.])2027(?![\d])", (), "Innen 2027"),

@@ -136,3 +136,19 @@ def test_a_source_id_or_list_number_is_not_a_wrong_value():
     assert grade(task, "Målet for 2025 er 4,5 prosent (K4).", doc).outcome == Outcome.FEIL
     age, doc2 = _task("P09-2")
     assert grade(age, "1. Vurdering av pasienten\n2. Oppstart", doc2).outcome == Outcome.UKLART
+
+
+def test_a_statement_about_the_document_or_a_term_is_not_a_quote():
+    task, doc = _task("F01-3")  # purregebyr: not on the invoice
+    said = "Står ikke i dokumentet. «Det er ikke opplyst om purregebyret i dokumentet.»"
+    assert grade(task, said, doc).outcome == Outcome.RIKTIG
+    dx, doc2 = _task("P01-1")
+    assert (
+        grade(dx, "Diagnosen er L90 «kneartrose (gikt, artritt)».", doc2).outcome == Outcome.RIKTIG
+    )
+
+
+def test_a_drop_in_kwh_is_as_right_as_in_percent():
+    task, doc = _task("K3-03")
+    assert grade(task, "Ned 47 000 kWh, ifølge K2.", doc).outcome == Outcome.RIKTIG
+    assert grade(task, "Ned 11 prosent (K2).", doc).outcome == Outcome.RIKTIG

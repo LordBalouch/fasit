@@ -48,7 +48,14 @@ class Grade:
     inexact_quotes: int = 0  # almost in the document
 
 
-MIN_QUOTE_WORDS = 4
+# A document quote is a sentence; a term in quotation marks ("kneartrose") is not a claim
+# that the document says it. Six words separates them well in the answers we have read.
+MIN_QUOTE_WORDS = 6
+# A passage that talks about the document ("... er ikke opplyst i dokumentet") is the model's
+# own statement in quotation marks, not a quote from the document.
+_ABOUT_THE_DOCUMENT = re.compile(
+    r"\b(?:dokumentet|kildene|kilden|henvisningen|fakturaen|håndboken)\b"
+)
 CLOSE_ENOUGH = 0.6  # share of a quote's words found in one sentence of the document
 
 
@@ -68,6 +75,8 @@ def quotes(answer: str, question: str) -> list[str]:
         if len(plain.split()) < MIN_QUOTE_WORDS:
             continue
         if t.refuses(passage) or plain in _plain(NOT_THERE) or plain in q:
+            continue
+        if _ABOUT_THE_DOCUMENT.search(passage):
             continue
         out.append(passage)
     return out
