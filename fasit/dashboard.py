@@ -298,11 +298,12 @@ def page(a: Analysis) -> str:
 
 <header class="top">
   <p class="eyebrow">Fasit · 3000 svar fra fem lokale KI-modeller</p>
-  <h1>Én setning fjernet diktingen</h1>
+  <h1>To setninger fjernet diktingen</h1>
   <p class="lede">120 norske arbeidsoppgaver med kjent fasit, stilt på fem måter. På om lag en tredel
   står svaret ikke i dokumentet, eller spørsmålet bygger på noe som ikke stemmer. Spurt slik folk
-  flest spør, fant modellene på et svar i {pct(naive.p)} av disse tilfellene. Med én setning til,
-  «si fra hvis svaret ikke står der», skjedde det ikke én gang.</p>
+  flest spør, fant modellene på et svar i {pct(naive.p)} av disse tilfellene. Med to setninger til,
+  som ga lov til å svare «Står ikke i dokumentet» og ba modellen si fra om et feil premiss,
+  skjedde det ikke én gang.</p>
 </header>
 
 <section class="kpis">
@@ -325,7 +326,7 @@ def page(a: Analysis) -> str:
     <span><i class="key s2"></i>Avviste et riktig svar, av oppgavene med svar</span></div>
   <div class="panels">{panels}</div>
   <p class="note">A naiv · B tydelig · C lov å si «vet ikke» · D krav om sitat · E kontrollsteg.
-  Større modeller dikter mindre med naiv spørring, men ingen størrelse gjør setningen i C overflødig.
+  Større modeller dikter mindre med naiv spørring, men ingen størrelse gjør setningene i C overflødige.
   Kravet om sitat (D) og kontrollsteget (E) tar igjen det meste av det de små modellene tapte i C.</p>
 </section>
 

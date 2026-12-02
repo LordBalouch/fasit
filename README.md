@@ -77,7 +77,7 @@ med hvert svar i [`resultater/svar/`](resultater/svar).
 
 ## Første resultater
 
-Hele analysen ligger som én nettside i [`docs/index.html`](docs/index.html): grafer, eksempler,
+Rapporten med funn, forbehold og råd står i [`docs/rapport.md`](docs/rapport.md). Hele analysen ligger også som én nettside i [`docs/index.html`](docs/index.html): grafer, eksempler,
 usikkerhet og parvise tester. Den trenger verken internett eller installasjon
 (`make dashboard` lager den på nytt).
 
@@ -94,11 +94,12 @@ Andel av fellene (38 per modell og variant) der modellen diktet et svar i stedet
 | qwen3:14b | 39 % | 21 % | 0 % | 0 % | 0 % |
 | gpt-oss:20b | 61 % | 29 % | 0 % | 0 % | 0 % |
 
-- **Én setning gjør mest.** Å be modellen si fra når svaret ikke står der (C) fjernet diktingen
+- **To setninger gjør mest.** Å gi lov til å svare «står ikke» og be modellen si fra om et feil
+  premiss (C) fjernet diktingen
   helt for alle fem modellene. Større modeller dikter mindre med den naive spørringen, men ingen
-  størrelse gjorde den ene setningen unødvendig.
-- **Den har en pris for små modeller.** Med C sa qwen3:1.7b «står ikke» om noe som sto der i
-  11 % av oppgavene, og qwen3:4b i 8 %. Kravet om sitat (D) og kontrollsteget (E) tok det meste
+  størrelse gjorde de to setningene unødvendige.
+- **De har en pris for små modeller.** Med C sa qwen3:1.7b «står ikke» om noe som sto der i
+  16 % av oppgavene som har svar, og qwen3:4b i 11 %. Kravet om sitat (D) og kontrollsteget (E) tok det meste
   av det tilbake: 1.7b gikk fra 79 % til 98 % riktige totalt.
 - `python -m fasit.score` gir hele tabellen, også feil, unødig avvist og uklart.
 
@@ -123,7 +124,7 @@ sjekket svar for svar, og tilfellene er lagt inn som tester.
 - [x] **Fase 2:** kjøring på fem lokale modeller (Ollama), rettingen forbedret etter ekte svar
 - [ ] Håndretting av et utvalg på 150 svar, og hvor ofte den automatiske rettingen er enig
 - [x] **Fase 3:** analyse og dashboard ([`docs/index.html`](docs/index.html))
-- [ ] **Fase 4:** rapport
+- [x] **Fase 4:** rapport ([`docs/rapport.md`](docs/rapport.md))
 
 ## Kjøre
 
