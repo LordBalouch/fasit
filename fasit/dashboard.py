@@ -51,6 +51,10 @@ def pct(x: float, decimals: int = 0) -> str:
     return f"{100 * x:.{decimals}f}".replace(".", ",") + " %"
 
 
+def comma(x: float) -> str:
+    return f"{x:.2f}".replace(".", ",")
+
+
 def ci(s: Share) -> str:
     lo, hi = s.interval
     return f"{100 * lo:.0f}–{100 * hi:.0f} %"
@@ -267,6 +271,7 @@ def page(a: Analysis) -> str:
     medians = lengths(a.records)
     prem = premise(a.records)
     agree = agreement(a.graded)
+    ai = agreement(a.graded, ai=True)
     ratio = medians["A"]["felle"] / medians["A"]["svar"]
     small = [m for m in MODEL_NAMES if rej[m]["C"].p >= 0.05]
 
@@ -283,10 +288,17 @@ def page(a: Analysis) -> str:
 
     if agree:
         hand = (f"<p><b>{pct(agree['agree'].p)}</b> enighet med håndretting av {agree['n']} svar "
-                f"(95 %: {ci(agree['agree'])}), Cohens kappa {agree['kappa']:.2f}.</p>")  # fmt: skip
+                f"(95 %: {ci(agree['agree'])}), Cohens kappa {comma(agree['kappa'])}.</p>")  # fmt: skip
     else:
-        hand = ("<p><b>Ikke målt ennå.</b> Et utvalg på 150 svar skal rettes for hånd av en "
-                "fysioterapeut, uten å se den automatiske vurderingen. Til da er tallene foreløpige.</p>")  # fmt: skip
+        hand = ("<p><b>Ikke rettet for hånd ennå.</b> Et fast utvalg på 150 svar er laget for "
+                "håndretting, uten å se den automatiske vurderingen.</p>")  # fmt: skip
+    if ai:
+        hand += (f"<p><b>KI-kontroll:</b> det samme utvalget er rettet av en KI-modell (Claude), "
+                 f"uten å se den automatiske vurderingen. Enig i {pct(ai['agree'].p)} av "
+                 f"{ai['n']} svar (95 %: {ci(ai['agree'])}), Cohens kappa {comma(ai['kappa'])}. "
+                 f"Uenighetene går mot at reglene kaller litt for mange svar i den naive varianten "
+                 f"diktet, aldri omvendt. Dette er en kontroll, ikke en håndretting: en KI som retter "
+                 f"KI, kan dele modellenes blinde flekker.</p>")  # fmt: skip
 
     panels = "".join(panel(m, inv[m], rej[m]) for m in MODEL_NAMES)
     return f"""<!doctype html>

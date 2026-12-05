@@ -1,7 +1,8 @@
 # Fasit: når finner KI på svar, og hva hjelper?
 
-*Rapport, desember 2026. Status: **foreløpig**. Den automatiske rettingen er ennå ikke
-kontrollert mot håndretting (se [Forbehold](#forbehold)).*
+*Rapport, desember 2026. Den automatiske rettingen er kontrollert av en KI-modell, men ennå
+ikke av et menneske (se [Hva vi gjorde](#hva-vi-gjorde) og
+[Forbehold](#forbehold)).*
 
 Grafer og alle tall: [dashbordet](index.html). Data, kode og alle 3000 svar ligger i dette
 repoet.
@@ -83,6 +84,15 @@ annen verdi eller feil kilde), *diktet* (svarer uten grunnlag, godtar et feil pr
 siterer noe som ikke står der), *unødig avvist* (sier «står ikke» om noe som står der),
 *ufullstendig* (mangler kilden spørsmålet ba om) og *uklart*. Reglene ble gjennomgått mot de ekte
 svarene. 52 vurderinger var feil og ble rettet, og hvert tilfelle er lagt inn som en test.
+
+**Kontroll av rettingen.** Et fast utvalg på 150 svar, likt fordelt på modeller og utfall, er
+rettet på nytt av en KI-modell (Claude Opus 5.5), uten å se den automatiske vurderingen. De var
+enige om 142 av 150 svar (95 %, Cohens kappa 0,93). Av de åtte uenighetene gjaldt tre fellene:
+reglene kalte et langt gpt-oss-svar i den naive varianten *diktet*, der kontrollen mente modellen
+faktisk sa fra. Ingen uenighet gikk motsatt vei, og ingen gjaldt variant C. Om noe er altså
+diktingen med naiv spørring litt overvurdert, og hovedfunnet står seg. Utvalget har med vilje
+flere av de sjeldne utfallene, så 95 % er ikke det samme som andelen riktige vurderinger blant
+alle 3000 svar. Kontrollen ligger i [`resultater/ki-kontroll.jsonl`](../resultater/ki-kontroll.jsonl).
 
 **Statistikk.** Andelene har 95 %-intervall (Wilson). Variantene fikk de samme oppgavene, så
 forskjeller er testet parvis (McNemar): testen teller bare oppgavene der to varianter ga ulikt
@@ -233,9 +243,9 @@ inneholder dem.
 
 ## Forbehold
 
-- **Rettingen er ikke kontrollert mot håndretting ennå.** Reglene er gjennomgått mot de ekte
-  svarene, men et fast utvalg på 150 svar skal rettes for hånd av en fysioterapeut, uten å se den
-  automatiske vurderingen. Til det er gjort, er tallene foreløpige.
+- **Rettingen er kontrollert av KI, ikke av et menneske.** En KI som retter KI-svar, kan dele
+  modellenes blinde flekker, så kontrollen erstatter ikke en håndretting. Utvalget og verktøyet
+  for håndretting ligger klart (`python -m fasit.handgrade`).
 - **Andelene gjelder fellene, ikke hverdagen.** En tredel av oppgavene er laget for å ha et
   manglende svar. Hvor ofte et spørsmål i en ekte bedrift treffer noe dokumentet ikke dekker, er
   ikke målt. Tallene viser hva modellene gjør *når* det skjer.
@@ -255,7 +265,7 @@ inneholder dem.
 
 ## Videre arbeid
 
-- Håndretting av utvalget, og enigheten med den automatiske rettingen i dashbordet.
+- Håndretting av utvalget av et menneske, gjerne en fysioterapeut for fysio-oppgavene.
 - Flere runder per modell, for å måle hvor mye svarene varierer.
 - Et kontrollforsøk uten merkingen «laget for å teste KI-svar».
 - De samme oppgavene på store kommersielle modeller.

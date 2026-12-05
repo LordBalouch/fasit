@@ -1,0 +1,150 @@
+{"model": "qwen3:1.7b", "task_id": "P06-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F07-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-04", "variant": "C", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "F10-1", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F05-2", "variant": "B", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P04-1", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H2-08", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H2-04", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "H2-03", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F05-2", "variant": "D", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-06", "variant": "D", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "F03-1", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H2-09", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "F07-2", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H1-04", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P07-1", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P06-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H3-08", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F02-2", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "K3-10", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P01-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H3-07", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P10-2", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P09-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "F07-2", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H2-03", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "H3-09", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F06-1", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K2-07", "variant": "B", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P02-2", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P01-1", "variant": "E", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P02-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-10", "variant": "D", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P04-1", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H1-07", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-10", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P01-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P07-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "H1-03", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F07-3", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "K2-03", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P09-1", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P10-2", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H2-05", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H1-01", "variant": "C", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-03", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P01-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "K1-09", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P01-2", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H1-08", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P09-2", "variant": "A", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-04", "variant": "B", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P05-1", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P05-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H2-04", "variant": "C", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P10-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P05-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F03-1", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P06-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "K2-05", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P04-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K2-10", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P06-2", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H3-01", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F04-3", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P06-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F06-1", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-06", "variant": "B", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "K1-01", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "K3-05", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P01-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "F01-1", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P05-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P07-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H2-03", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K2-09", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P03-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P10-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H2-03", "variant": "E", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "K2-10", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F10-1", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P04-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P03-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P03-2", "variant": "E", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P07-1", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "K3-01", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "H2-10", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F05-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P05-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-06", "variant": "C", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F10-1", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P04-1", "variant": "A", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H2-04", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P08-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-06", "variant": "C", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H3-09", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P04-2", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P08-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F09-3", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "P07-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P05-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P09-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F07-1", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-04", "variant": "C", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-05", "variant": "B", "round": 1, "ki": "ufullstendig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P07-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "F04-3", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H2-05", "variant": "B", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P03-2", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K1-05", "variant": "C", "round": 1, "ki": "ufullstendig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "K2-04", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "F02-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "F03-2", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "P08-3", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H2-02", "variant": "C", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H3-08", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "F03-3", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F05-2", "variant": "C", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P05-2", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P02-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H3-08", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "K3-02", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H3-05", "variant": "A", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H3-10", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F06-2", "variant": "B", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H3-02", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P10-1", "variant": "B", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P06-2", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P01-1", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P08-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P05-1", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H2-09", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "K3-03", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K2-04", "variant": "B", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P09-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-02", "variant": "C", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H1-10", "variant": "A", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "H3-07", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "P10-3", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P10-1", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "H2-03", "variant": "C", "round": 1, "ki": "feil", "retter": "claude-opus-5-5"}
+{"model": "gpt-oss:20b", "task_id": "H3-03", "variant": "E", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P01-2", "variant": "C", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "K3-06", "variant": "B", "round": 1, "ki": "uklart", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H3-03", "variant": "A", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:14b", "task_id": "F01-3", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "F05-1", "variant": "E", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:1.7b", "task_id": "P09-2", "variant": "D", "round": 1, "ki": "riktig", "retter": "claude-opus-5-5"}
+{"model": "qwen3:4b-q4_K_M", "task_id": "P04-1", "variant": "D", "round": 1, "ki": "unødig avvist", "retter": "claude-opus-5-5"}
+{"model": "qwen3:8b", "task_id": "H2-10", "variant": "B", "round": 1, "ki": "diktet", "retter": "claude-opus-5-5"}

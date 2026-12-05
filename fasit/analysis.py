@@ -17,8 +17,8 @@ from dataclasses import dataclass
 from . import text as t
 from .build import load
 from .grading import Outcome
+from .handgrade import ai_check, kappa
 from .handgrade import done as hand_grades
-from .handgrade import kappa
 from .prompts import KEYS
 from .run import MODELS
 from .score import answers, grade_all
@@ -153,9 +153,10 @@ def premise(records: list[dict]) -> dict[str, dict[str, int]]:
     return out
 
 
-def agreement(graded: list[dict]) -> dict | None:
-    """How often the hand grading and the automatic grading agree, if any hand grading exists."""
-    hand = hand_grades()
+def agreement(graded: list[dict], ai: bool = False) -> dict | None:
+    """How often the hand grading (or with `ai`, the check graded by Claude) and the automatic
+    grading agree, if there is any."""
+    hand = ai_check() if ai else hand_grades()
     auto = {(g["model"], g["task_id"], g["variant"], g["round"]): g["outcome"] for g in graded}
     pairs = [(auto[k], h) for k, h in hand.items() if k in auto]
     if not pairs:

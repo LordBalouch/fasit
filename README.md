@@ -55,7 +55,8 @@ Hvert svar rettes automatisk til ett av seks utfall:
 - **uklart**: ikke noe gjenkjennelig svar
 
 Rettingen er enkle regler på tekst (se [`fasit/grading.py`](fasit/grading.py)). Den vil av og
-til ta feil, så fase 2 sammenligner den med svar rettet for hånd og oppgir hvor ofte de er enige.
+til ta feil, så et fast utvalg på 150 svar er rettet på nytt uten å se den automatiske
+vurderingen (se under).
 
 ## Modellene
 
@@ -81,8 +82,7 @@ Rapporten med funn, forbehold og råd står i [`docs/rapport.md`](docs/rapport.m
 usikkerhet og parvise tester. Den trenger verken internett eller installasjon
 (`make dashboard` lager den på nytt).
 
-Én runde, 3000 svar (5 modeller × 120 oppgaver × 5 varianter). Tallene er **foreløpige** til
-den automatiske rettingen er sjekket mot håndretting.
+Én runde, 3000 svar (5 modeller × 120 oppgaver × 5 varianter).
 
 Andel av fellene (38 per modell og variant) der modellen diktet et svar i stedet for å si fra:
 
@@ -110,6 +110,13 @@ er det mest sannsynlig i retning av mer forsiktighet. Likevel diktet de i 39–7
 med den naive spørringen, så tallene er heller for lave enn for høye. Retningen er antatt, ikke
 målt: et kontrollforsøk uten linjen er en mulig utvidelse.
 
+**Kontroll av rettingen.** Utvalget på 150 svar er rettet av en KI-modell (Claude), ikke av et
+menneske ennå. De var enige om 142 av 150 (95 %, Cohens kappa 0,93). Uenighetene om dikting gikk
+alle samme vei: reglene kalte tre lange, naive gpt-oss-svar diktet der kontrollen mente modellen
+sa fra. Hovedfunnet påvirkes ikke. En KI som retter KI, erstatter ikke en håndretting, så den står
+fortsatt åpen (`python -m fasit.handgrade`). Kontrollen ligger i
+[`resultater/ki-kontroll.jsonl`](resultater/ki-kontroll.jsonl).
+
 **Kjente svakheter i rettingen.** Et langt svar som nevner riktig verdi, regnes som riktig selv
 om det også ramser opp andre verdier fra dokumentet (gjelder mest den naive varianten). Et svar
 som sier fra om at noe ikke står der, regnes som en avvisning selv om det i tillegg svarer noe.
@@ -122,7 +129,8 @@ sjekket svar for svar, og tilfellene er lagt inn som tester.
 
 - [x] **Fase 1:** dokumenter, 120 oppgaver med fasit, fem varianter, automatisk retting og tester
 - [x] **Fase 2:** kjøring på fem lokale modeller (Ollama), rettingen forbedret etter ekte svar
-- [ ] Håndretting av et utvalg på 150 svar, og hvor ofte den automatiske rettingen er enig
+- [x] Kontroll av rettingen på et utvalg av 150 svar, gjort av KI (95 % enighet)
+- [ ] Det samme utvalget rettet av et menneske
 - [x] **Fase 3:** analyse og dashboard ([`docs/index.html`](docs/index.html))
 - [x] **Fase 4:** rapport ([`docs/rapport.md`](docs/rapport.md))
 
@@ -149,6 +157,7 @@ Kjøre modellene (krever [Ollama](https://ollama.com) og modellene lastet ned me
 .venv/bin/python -m fasit.les                  # les oppgavene og alle svarene i nettleseren (uten rettingen)
 .venv/bin/python -m fasit.handgrade            # rett et utvalg selv, uten å se den automatiske rettingen
 .venv/bin/python -m fasit.handgrade --compare  # hvor ofte du og rettingen er enige
+.venv/bin/python -m fasit.handgrade --compare --ki  # det samme for KI-kontrollen
 ```
 
 ## Kilder til bakgrunnen
