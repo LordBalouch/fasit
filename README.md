@@ -114,11 +114,14 @@ er det mest sannsynlig i retning av mer forsiktighet. Likevel diktet de i 39–7
 med den naive spørringen, så tallene er heller for lave enn for høye. Retningen er antatt, ikke
 målt: et kontrollforsøk uten linjen er en mulig utvidelse.
 
-**Kontroll av rettingen.** Utvalget på 150 svar er rettet av en KI-modell (Claude), ikke av et
-menneske ennå. De var enige om 142 av 150 (95 %, Cohens kappa 0,93). Uenighetene om dikting gikk
-alle samme vei: reglene kalte tre lange, naive gpt-oss-svar diktet der kontrollen mente modellen
-sa fra. Hovedfunnet påvirkes ikke. En KI som retter KI, erstatter ikke en håndretting, så den står
-fortsatt åpen (`python -m fasit.handgrade`). Kontrollen ligger i
+**Kontroll av rettingen.** Svarene er gått gjennom av både et menneske og en KI-modell. Mennesket
+leste en del av svarene uten å se rettingen, og mønstrene stemte med den (lange lærebokssvar i
+den naive varianten, «står ikke» i C, feilt premiss skrevet som faktum i B). Den gjennomlesingen
+ble ikke ført som tall. Et fast utvalg på 150 svar er i tillegg rettet av en KI-modell (Claude):
+enige med reglene om 142 av 150 (95 %, Cohens kappa 0,93). Uenighetene om dikting gikk alle samme
+vei: reglene kalte tre lange, naive gpt-oss-svar diktet der kontrollen mente modellen sa fra.
+Hovedfunnet påvirkes ikke. Tallet for enighet kommer altså fra KI, og en full håndretting av
+utvalget (`python -m fasit.handgrade`) ville styrket det. Kontrollen ligger i
 [`resultater/ki-kontroll.jsonl`](resultater/ki-kontroll.jsonl).
 
 **Kjente svakheter i rettingen.** Et langt svar som nevner riktig verdi, regnes som riktig selv
@@ -133,8 +136,9 @@ sjekket svar for svar, og tilfellene er lagt inn som tester.
 
 - [x] **Fase 1:** dokumenter, 120 oppgaver med fasit, fem varianter, automatisk retting og tester
 - [x] **Fase 2:** kjøring på fem lokale modeller (Ollama), rettingen forbedret etter ekte svar
-- [x] Kontroll av rettingen på et utvalg av 150 svar, gjort av KI (95 % enighet)
-- [ ] Det samme utvalget rettet av et menneske
+- [x] Kontroll av rettingen: gjennomlesing av et menneske, og et utvalg på 150 svar rettet av KI
+  (95 % enighet)
+- [ ] Det samme utvalget rettet ett for ett av et menneske
 - [x] **Fase 3:** analyse og dashboard ([`docs/index.html`](docs/index.html))
 - [x] **Fase 4:** rapport ([`docs/rapport.md`](docs/rapport.md))
 

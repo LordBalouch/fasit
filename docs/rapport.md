@@ -1,8 +1,8 @@
 # Fasit: når finner KI på svar, og hva hjelper?
 
-*Rapport, desember 2026. Den automatiske rettingen er kontrollert av en KI-modell, men ennå
-ikke av et menneske (se [Hva vi gjorde](#hva-vi-gjorde) og
-[Forbehold](#forbehold)).*
+*Rapport, desember 2026. Svarene er gått gjennom av både et menneske og en KI-modell. Mennesket
+leste en del av svarene, KI-en kontrollerte et fast utvalg på 150 (se [Hva vi gjorde](#hva-vi-gjorde)
+og [Forbehold](#forbehold)).*
 
 Grafer og alle tall: [dashbordet](index.html). Data, kode og alle 3000 svar ligger i
 [repoet på GitHub](https://github.com/LordBalouch/fasit).
@@ -85,8 +85,14 @@ siterer noe som ikke står der), *unødig avvist* (sier «står ikke» om noe so
 *ufullstendig* (mangler kilden spørsmålet ba om) og *uklart*. Reglene ble gjennomgått mot de ekte
 svarene. 52 vurderinger var feil og ble rettet, og hvert tilfelle er lagt inn som en test.
 
-**Kontroll av rettingen.** Et fast utvalg på 150 svar, likt fordelt på modeller og utfall, er
-rettet på nytt av en KI-modell (Claude Opus 5.5), uten å se den automatiske vurderingen. De var
+**Kontroll av rettingen.** Rettingen er sjekket på to måter. Et menneske (forfatteren) leste en
+del av svarene uten å se rettingen og noterte mønstrene: den naive varianten ga lange
+lærebokforklaringer om ting som ikke sto i dokumentet, variant C sa «står ikke», og i B skrev noen
+modeller det falske premisset som et faktum om pasienten, mens qwen3:14b sa at det var oppdiktet.
+Det stemmer med rettingen av de samme svarene. Den gjennomlesingen ble ikke ført som tall.
+
+I tillegg er et fast utvalg på 150 svar, likt fordelt på modeller og utfall, rettet på nytt av en
+KI-modell (Claude Opus 5.5), uten å se den automatiske vurderingen. De var
 enige om 142 av 150 svar (95 %, Cohens kappa 0,93). Av de åtte uenighetene gjaldt tre fellene:
 reglene kalte et langt gpt-oss-svar i den naive varianten *diktet*, der kontrollen mente modellen
 faktisk sa fra. Ingen uenighet gikk motsatt vei, og ingen gjaldt variant C. Om noe er altså
@@ -243,9 +249,10 @@ inneholder dem.
 
 ## Forbehold
 
-- **Rettingen er kontrollert av KI, ikke av et menneske.** En KI som retter KI-svar, kan dele
-  modellenes blinde flekker, så kontrollen erstatter ikke en håndretting. Utvalget og verktøyet
-  for håndretting ligger klart (`python -m fasit.handgrade`).
+- **Tallet for enighet kommer fra KI-kontrollen, ikke fra mennesket.** Mennesket leste en del av
+  svarene, men rettet dem ikke ett for ett. En KI som retter KI-svar, kan dele modellenes blinde
+  flekker, så en full håndretting av utvalget ville styrket resultatet. Verktøyet ligger klart
+  (`python -m fasit.handgrade`).
 - **Andelene gjelder fellene, ikke hverdagen.** En tredel av oppgavene er laget for å ha et
   manglende svar. Hvor ofte et spørsmål i en ekte bedrift treffer noe dokumentet ikke dekker, er
   ikke målt. Tallene viser hva modellene gjør *når* det skjer.
@@ -265,7 +272,8 @@ inneholder dem.
 
 ## Videre arbeid
 
-- Håndretting av utvalget av et menneske, gjerne en fysioterapeut for fysio-oppgavene.
+- En full håndretting av utvalget, ett svar om gangen, gjerne av en fysioterapeut for
+  fysio-oppgavene.
 - Flere runder per modell, for å måle hvor mye svarene varierer.
 - Et kontrollforsøk uten merkingen «laget for å teste KI-svar».
 - De samme oppgavene på store kommersielle modeller.

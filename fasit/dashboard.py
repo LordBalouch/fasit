@@ -290,15 +290,15 @@ def page(a: Analysis) -> str:
         hand = (f"<p><b>{pct(agree['agree'].p)}</b> enighet med håndretting av {agree['n']} svar "
                 f"(95 %: {ci(agree['agree'])}), Cohens kappa {comma(agree['kappa'])}.</p>")  # fmt: skip
     else:
-        hand = ("<p><b>Ikke rettet for hånd ennå.</b> Et fast utvalg på 150 svar er laget for "
-                "håndretting, uten å se den automatiske vurderingen.</p>")  # fmt: skip
+        hand = ("<p><b>Menneske:</b> en del av svarene er lest av et menneske uten å se "
+                "rettingen, og mønstrene stemte med den. Gjennomlesingen er ikke ført som tall.</p>")  # fmt: skip
     if ai:
         hand += (f"<p><b>KI-kontroll:</b> det samme utvalget er rettet av en KI-modell (Claude), "
                  f"uten å se den automatiske vurderingen. Enig i {pct(ai['agree'].p)} av "
                  f"{ai['n']} svar (95 %: {ci(ai['agree'])}), Cohens kappa {comma(ai['kappa'])}. "
                  f"Uenighetene går mot at reglene kaller litt for mange svar i den naive varianten "
-                 f"diktet, aldri omvendt. Dette er en kontroll, ikke en håndretting: en KI som retter "
-                 f"KI, kan dele modellenes blinde flekker.</p>")  # fmt: skip
+                 f"diktet, aldri omvendt. En KI som retter KI, kan dele modellenes blinde flekker, så "
+                 f"en full håndretting av utvalget ville styrket tallet.</p>")  # fmt: skip
 
     panels = "".join(panel(m, inv[m], rej[m]) for m in MODEL_NAMES)
     return f"""<!doctype html>
