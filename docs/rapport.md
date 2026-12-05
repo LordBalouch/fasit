@@ -4,8 +4,8 @@
 ikke av et menneske (se [Hva vi gjorde](#hva-vi-gjorde) og
 [Forbehold](#forbehold)).*
 
-Grafer og alle tall: [dashbordet](index.html). Data, kode og alle 3000 svar ligger i dette
-repoet.
+Grafer og alle tall: [dashbordet](index.html). Data, kode og alle 3000 svar ligger i
+[repoet på GitHub](https://github.com/LordBalouch/fasit).
 
 ## Sammendrag
 
@@ -92,7 +92,7 @@ reglene kalte et langt gpt-oss-svar i den naive varianten *diktet*, der kontroll
 faktisk sa fra. Ingen uenighet gikk motsatt vei, og ingen gjaldt variant C. Om noe er altså
 diktingen med naiv spørring litt overvurdert, og hovedfunnet står seg. Utvalget har med vilje
 flere av de sjeldne utfallene, så 95 % er ikke det samme som andelen riktige vurderinger blant
-alle 3000 svar. Kontrollen ligger i [`resultater/ki-kontroll.jsonl`](../resultater/ki-kontroll.jsonl).
+alle 3000 svar. Kontrollen ligger i [`resultater/ki-kontroll.jsonl`](https://github.com/LordBalouch/fasit/blob/main/resultater/ki-kontroll.jsonl).
 
 **Statistikk.** Andelene har 95 %-intervall (Wilson). Variantene fikk de samme oppgavene, så
 forskjeller er testet parvis (McNemar): testen teller bare oppgavene der to varianter ga ulikt
