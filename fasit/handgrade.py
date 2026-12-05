@@ -2,6 +2,7 @@
 
     python -m fasit.handgrade              grade the next answers in the sample (stop any time)
     python -m fasit.handgrade --compare    agreement between you and the automatic grading
+    python -m fasit.handgrade --compare --ki   the same for the check graded by Claude
 
 The automatic grading is a set of rules on text, and rules make mistakes. This is how we
 find out how many. The sample is fixed (the same seed every time), spread over all models
@@ -22,6 +23,7 @@ from .grading import Outcome
 from .score import GRADES, answers, grade_all
 
 HAND = GRADES.parent / "handretting.jsonl"
+AI_CHECK = GRADES.parent / "ki-kontroll.jsonl"  # graded by Claude, not by a person
 SAMPLE_SIZE = 150
 KEYS = {
     "r": Outcome.RIKTIG, "f": Outcome.FEIL, "d": Outcome.DIKTET,
@@ -51,15 +53,22 @@ def _key(g: dict) -> tuple:
     return (g["model"], g["task_id"], g["variant"], g["round"])
 
 
-def done() -> dict[tuple, str]:
-    if not HAND.exists():
+def done(path=None, field: str = "hand") -> dict[tuple, str]:
+    path = path or HAND  # looked up at call time, so tests can point HAND elsewhere
+    if not path.exists():
         return {}
     out = {}
-    for line in HAND.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             r = json.loads(line)
-            out[(r["model"], r["task_id"], r["variant"], r["round"])] = r["hand"]
+            out[(r["model"], r["task_id"], r["variant"], r["round"])] = r[field]
     return out
+
+
+def ai_check() -> dict[tuple, str]:
+    """The same sample graded by a language model (Claude), as a check while the hand grading
+    is missing. It is not a hand grading: a model grading models is not the human calibration."""
+    return done(AI_CHECK, "ki")
 
 
 def kappa(pairs: list[tuple[str, str]]) -> float:
@@ -74,22 +83,23 @@ def kappa(pairs: list[tuple[str, str]]) -> float:
     return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
 
 
-def compare() -> int:
-    hand = done()
+def compare(ai: bool = False) -> int:
+    hand = ai_check() if ai else done()
     auto = {_key(g): g["outcome"] for g in grade_all()}
     pairs = [(auto[k], h) for k, h in hand.items() if k in auto]
     if not pairs:
         print("Ingen håndrettede svar ennå. Kjør `python -m fasit.handgrade`.")
         return 1
     agree = sum(a == h for a, h in pairs)
-    print(f"{len(pairs)} svar rettet for hånd. Enige: {agree} ({100 * agree / len(pairs):.0f} %). "
+    how = "rettet av KI (Claude)" if ai else "rettet for hånd"
+    print(f"{len(pairs)} svar {how}. Enige: {agree} ({100 * agree / len(pairs):.0f} %). "
           f"Cohens kappa: {kappa(pairs):.2f}")  # fmt: skip
     confusion = defaultdict(int)
     for a, h in pairs:
         if a != h:
             confusion[(a, h)] += 1
     for (a, h), n in sorted(confusion.items(), key=lambda kv: -kv[1]):
-        print(f"  automatisk «{a}», for hånd «{h}»: {n}")
+        print(f"  automatisk «{a}», {'KI' if ai else 'for hånd'} «{h}»: {n}")
     return 0
 
 
@@ -132,8 +142,9 @@ def interactive() -> int:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--compare", action="store_true")
+    parser.add_argument("--ki", action="store_true", help="sammenlign med KI-kontrollen i stedet")
     args = parser.parse_args(argv)
-    return compare() if args.compare else interactive()
+    return compare(args.ki) if args.compare else interactive()
 
 
 if __name__ == "__main__":

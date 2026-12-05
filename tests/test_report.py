@@ -50,3 +50,21 @@ def test_the_headline_numbers(setup):
     for m in ("qwen3:1.7b", "qwen3:4b-q4_K_M"):
         r = a.rejected[m]["C"]
         assert f"({r.k} av {r.n})" in report, m
+
+
+def test_the_ai_check(setup):
+    a, report = setup
+    ai = an.agreement(a.graded, ai=True)
+    if ai is None:
+        pytest.skip("no AI check")
+    k = ai["agree"].k
+    assert (
+        f"enige om {k} av {ai['n']} svar ({pct(ai['agree'].p)}, Cohens kappa {ai['kappa']:.2f}".replace(
+            ".", ","
+        )
+        in report
+    )
+    # The report says every disagreement on dikting went one way: rules said diktet, the check did not.
+    auto = {(g["model"], g["task_id"], g["variant"], g["round"]): g["outcome"] for g in a.graded}
+    pairs = [(auto[key], v) for key, v in an.ai_check().items()]
+    assert not [p for p in pairs if p[1] == "diktet" and p[0] != "diktet"]

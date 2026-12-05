@@ -175,7 +175,7 @@ footer { color:var(--ink2); font-size:13px; text-align:center; margin-top:30px; 
     <li><b>Modellene:</b> qwen3 i fire størrelser (1,7–14 mrd. parametere, uten tenkemodus) og
     gpt-oss:20b, kjørt lokalt med Ollama. Ingen store kommersielle modeller er testet.</li>
     <li><b>Retting:</b> automatisk, med regler på tekst, gjennomgått mot ekte svar.
-    <p><b>Ikke målt ennå.</b> Et utvalg på 150 svar skal rettes for hånd av en fysioterapeut, uten å se den automatiske vurderingen. Til da er tallene foreløpige.</p></li>
+    <p><b>Ikke rettet for hånd ennå.</b> Et fast utvalg på 150 svar er laget for håndretting, uten å se den automatiske vurderingen.</p><p><b>KI-kontroll:</b> det samme utvalget er rettet av en KI-modell (Claude), uten å se den automatiske vurderingen. Enig i 95 % av 150 svar (95 %: 90–97 %), Cohens kappa 0,93. Uenighetene går mot at reglene kaller litt for mange svar i den naive varianten diktet, aldri omvendt. Dette er en kontroll, ikke en håndretting: en KI som retter KI, kan dele modellenes blinde flekker.</p></li>
     <li><b>Usikkerhet:</b> intervallene viser usikkerheten fra utvalget av oppgaver. Hver modell
     svarte én gang per oppgave, så variasjon mellom kjøringer er ikke målt.</li>
     <li><b>Modellene kunne se at det var en test:</b> hvert dokument er merket «Oppdiktet dokument,
