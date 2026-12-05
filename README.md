@@ -78,9 +78,13 @@ med hvert svar i [`resultater/svar/`](resultater/svar).
 
 ## Første resultater
 
-Rapporten med funn, forbehold og råd står i [`docs/rapport.md`](docs/rapport.md). Hele analysen ligger også som én nettside i [`docs/index.html`](docs/index.html): grafer, eksempler,
-usikkerhet og parvise tester. Den trenger verken internett eller installasjon
-(`make dashboard` lager den på nytt).
+**Les på nett:** [dashbordet](https://lordbalouch.github.io/fasit/) og
+[rapporten](https://lordbalouch.github.io/fasit/rapport.html).
+
+Rapporten med funn, forbehold og råd står i [`docs/rapport.md`](docs/rapport.md). Hele analysen
+ligger også som én nettside i [`docs/index.html`](docs/index.html): grafer, eksempler, usikkerhet
+og parvise tester. Den trenger verken internett eller installasjon (`make dashboard` lager den på
+nytt).
 
 Én runde, 3000 svar (5 modeller × 120 oppgaver × 5 varianter).
 
